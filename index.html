@@ -72,6 +72,9 @@
   .actions-bar{display:flex;gap:8px;flex-wrap:wrap;}
   .actions-bar button{flex:1;min-width:120px;padding:11px;font-size:13px;}
   td.emp-name{white-space:nowrap;font-weight:700;padding-inline:8px;}
+  .person-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .person-chips button{padding:8px 13px;font-size:13px;}
+  .pl{cursor:pointer;text-decoration:underline dotted;}
   .capture-mode{width:100% !important;max-width:none !important;}
   .capture-mode .table-wrap{overflow:visible !important;}
   .capture-mode table{font-size:13px;}
@@ -118,7 +121,7 @@ const LOGO_URL = 'logo.png';
 const EMPLOYEES_KEY = 'attendance_employees';
 const RECORDS_KEY = 'attendance_records';
 const ADMIN_PASS_KEY = 'attendance_admin_pass';
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 const APP_MODE = 'staff'; // 'staff' = صفحة الموظفين (روابط خاصة فقط) | 'admin' = ملف الإدارة
 const MIN_STAY_MIN = 60; // زر الخروج يظهر بعد ساعة من تسجيل الدخول
 const REMIND_MIN = 5;
@@ -507,7 +510,8 @@ let state = {
   newEmployeeName:'', newEmployeePin:'', currentMonth: monthKey(todayISO()),
   empLoginName:'', empLoginPin:'', empLoginError:null, loggedEmployee:null,
   notifTargetEmployee:'', notifMessage:'',
-  restaurantLoc:null, mapOpen:false, clockPin:''
+  restaurantLoc:null, mapOpen:false, clockPin:'',
+  personName:'', personPeriod:'week', personDate:''
 };
 let storedAdminPass = DEFAULT_PASS;
 
@@ -552,6 +556,14 @@ async function init(){
   // الوضع: ملف الإدارة أو صفحة الموظفين (رابط خاص ?u=TOKEN)
   if(APP_MODE === 'admin'){
     state.view = 'admin';
+    // رابط تقرير موظف مباشر: admin.html#emp=الاسم&p=day|week|month&d=YYYY-MM-DD
+    const hm = (location.hash || '').match(/^#emp=([^&]*)(?:&p=(day|week|month))?(?:&d=(\d{4}-\d{2}-\d{2}))?/);
+    if(hm){
+      state.adminTab = 'person';
+      try{ state.personName = decodeURIComponent(hm[1]); }catch(e){}
+      if(hm[2]) state.personPeriod = hm[2];
+      if(hm[3]) state.personDate = hm[3];
+    }
   } else {
     let tk = null;
     try{ tk = new URLSearchParams(location.search).get('u'); }catch(e){}
@@ -1481,6 +1493,65 @@ async function exportMonthReport(){
   await exportArea('report-capture-area', 'كشف-حضور-تنوركو-' + state.currentMonth);
 }
 
+// ===== تقرير كل موظف: يومي / أسبوعي / شهري =====
+function isoAdd(iso, n){ const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1, d+n); return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`; }
+function personRange(){
+  const p = state.personPeriod, iso = state.personDate || todayISO();
+  let from, to;
+  if(p === 'day'){ from = to = iso; }
+  else if(p === 'week'){ from = isoAdd(iso, -((weekdayOf(iso)+1) % 7)); to = isoAdd(from, 6); } // الأسبوع من السبت إلى الجمعة
+  else { const [y,m] = iso.split('-').map(Number); from = `${y}-${pad(m)}-01`; to = `${y}-${pad(m)}-${pad(new Date(y, m, 0).getDate())}`; }
+  const days = []; for(let d = from; d <= to; d = isoAdd(d, 1)) days.push(d);
+  return { from, to, days };
+}
+function personData(){
+  const emp = findEmployee(state.personName) || state.employees[0];
+  const rg = personRange(), today = todayISO(), start = empStartDate(emp);
+  const t = { present:0, absent:0, off:0, workedOff:0, hours:0, late:0, lateDays:0, early:0, earlyDays:0, noOut:0 };
+  const rows = rg.days.map(iso=>{
+    const r = state.records.find(x=>x.employee===emp.name && x.date===iso) || null;
+    let status;
+    if(r) status = isOffDay(emp, iso) ? 'workedOff' : 'present';
+    else if(iso > today) status = 'future';
+    else if(isOffDay(emp, iso)) status = 'off';
+    else if(!start || iso < start) status = 'na';
+    else if(notStartedYet(emp, iso)) status = 'wait';
+    else status = 'absent';
+    if(r){
+      t.present++; if(status === 'workedOff') t.workedOff++;
+      const h = netHours(r); if(h !== null) t.hours += h;
+      const l = lateMins(r), e = earlyMins(r);
+      if(l){ t.late += l; t.lateDays++; } if(e){ t.early += e; t.earlyDays++; }
+      if(r.timeIn && !r.timeOut && iso < today) t.noOut++;
+    }
+    if(status === 'absent') t.absent++;
+    if(status === 'off') t.off++;
+    return { iso, r, status };
+  });
+  return { emp, rg, rows, t };
+}
+function personPeriodLabel(rg){
+  if(state.personPeriod === 'day') return `${dayNameOf(rg.from)} ${isoToDisplay(rg.from)}`;
+  if(state.personPeriod === 'week') return `${dayNameOf(rg.from)} ${isoToDisplay(rg.from)} ← ${dayNameOf(rg.to)} ${isoToDisplay(rg.to)}`;
+  return monthLabel(monthKey(rg.from));
+}
+const PERSON_PERIODS = { day:'📅 يومي', week:'🗓️ أسبوعي', month:'📋 شهري' };
+const PERSON_TITLES = { day:'التقرير اليومي', week:'التقرير الأسبوعي', month:'التقرير الشهري' };
+function shiftPerson(dir){
+  const p = state.personPeriod, iso = state.personDate || todayISO();
+  if(p === 'day') state.personDate = isoAdd(iso, dir);
+  else if(p === 'week') state.personDate = isoAdd(iso, 7*dir);
+  else { const [y,m] = iso.split('-').map(Number); const dt = new Date(y, m-1+dir, 1); state.personDate = `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-01`; }
+  render();
+}
+function personHash(){ return '#emp=' + encodeURIComponent(state.personName) + '&p=' + state.personPeriod + '&d=' + state.personDate; }
+function copyPersonLink(){
+  const url = location.origin + location.pathname + personHash();
+  const done = ()=> alert('تم نسخ رابط تقرير ' + state.personName + ' ✅\n(يفتح بعد إدخال كلمة سر الإدارة)');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, ()=> prompt('انسخ الرابط:', url));
+  else prompt('انسخ الرابط:', url);
+}
+
 function messageBox(){
   if(!state.message) return '';
   const cls = state.message.type === 'error' ? 'msg-error' : (state.message.type === 'info' ? 'msg-info' : 'msg-success');
@@ -1651,6 +1722,7 @@ function App(){
       <div class="tabs no-print">
         <div class="tab ${state.adminTab==='daily'?'active':''}" data-tab="daily">📅 اليومي</div>
         <div class="tab ${state.adminTab==='report'?'active':''}" data-tab="report">📋 الشهري</div>
+        <div class="tab ${state.adminTab==='person'?'active':''}" data-tab="person">👤 تقرير كل موظف</div>
         <div class="tab ${state.adminTab==='schedule'?'active':''}" data-tab="schedule">🗓️ الدوام والإجازات</div>
         <div class="tab ${state.adminTab==='employees'?'active':''}" data-tab="employees">👥 الموظفين</div>
         <div class="tab ${state.adminTab==='notify'?'active':''}" data-tab="notify">📣 التنبيهات</div>
@@ -1663,6 +1735,12 @@ function App(){
     app.querySelectorAll('.tab').forEach(tb=>{ tb.onclick = ()=>{ state.adminTab = tb.dataset.tab; state.toolsMsg = null; state.resetConfirm = null; state.healthReport = null; render(); }; });
 
     const content = document.getElementById('admin-content');
+    content.addEventListener('click', ev=>{
+      const el = ev.target.closest('[data-person]'); if(!el) return;
+      state.personName = el.dataset.person; state.personPeriod = el.dataset.pp || 'month'; state.personDate = el.dataset.pd || todayISO();
+      state.adminTab = 'person'; render(); window.scrollTo(0, 0);
+    });
+    if(state.adminTab !== 'person' && /^#emp=/.test(location.hash)){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
     if(state.adminTab === 'daily'){
       const iso = state.currentDay;
       const rows = dailyRows(iso);
@@ -1679,7 +1757,7 @@ function App(){
         else if(x.status==='na') note = '-';
         else note = (x.status==='workedOff' ? '<span class="tag tag-in">عمل في إجازته</span>' : '') + notesHtml(r);
         return `<tr>
-          <td class="emp-name">${x.name}</td>
+          <td class="emp-name pl" data-person="${escHtml(x.name)}" data-pp="day" data-pd="${iso}">${x.name}</td>
           <td ${r?`style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeIn"`:''}>${r ? (r.timeIn||'-') : '-'}</td>
           <td ${r?`style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeOut"`:''}>${r ? (r.timeOut||'لم يخرج') : '-'}</td>
           <td>${r ? (hoursBetween(r.timeIn,r.timeOut)||'-') : '-'}</td>
@@ -1746,7 +1824,7 @@ function App(){
         : monthRecs.map(r=>`
             <tr>
               <td>${isoToDisplay(r.date)}</td>
-              <td class="emp-name">${r.employee}</td>
+              <td class="emp-name pl" data-person="${escHtml(r.employee)}" data-pp="month" data-pd="${state.currentMonth}-01">${r.employee}</td>
               <td style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeIn">${r.timeIn||'-'}</td>
               <td style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeOut">${r.timeOut||'-'}</td>
               <td>${fmtH(netHours(r))}</td>
@@ -1762,7 +1840,7 @@ function App(){
             <thead><tr><th>الموظف</th><th>أيام الحضور</th><th>أيام الغياب</th><th>تواريخ الغياب</th><th>لم يبصم خروج</th><th>إجازة</th><th>ساعات العمل</th></tr></thead>
             <tbody>${state.employees.map(emp=>{ const t = totalsByEmployee[emp.name] || { days:0, hours:0 }; const ms = monthStats(emp, state.currentMonth);
               return `<tr>
-                <td class="emp-name">${escHtml(emp.name)}</td>
+                <td class="emp-name pl" data-person="${escHtml(emp.name)}" data-pp="month" data-pd="${state.currentMonth}-01">${escHtml(emp.name)}</td>
                 <td>${t.days}</td>
                 <td style="font-weight:800;${ms.absent>0?'color:var(--danger);':''}">${ms.absent}</td>
                 <td style="font-size:11px;">${ms.absentDates.length ? ms.absentDates.join('، ') : '-'}</td>
@@ -1831,6 +1909,79 @@ function App(){
       content.querySelectorAll('[data-del-rec]').forEach(btn=>{
         btn.onclick = ()=> deleteRecord(btn.dataset.delRec);
       });
+    } else if(state.adminTab === 'person'){
+      if(!state.employees.length){
+        content.innerHTML = `<div class="msg msg-info">لا يوجد موظفون بعد.</div>`;
+      } else {
+        if(!findEmployee(state.personName)) state.personName = state.employees[0].name;
+        if(!state.personDate) state.personDate = todayISO();
+        try{ history.replaceState(null, '', personHash()); }catch(e){}
+        const P = state.personPeriod, d = personData(), t = d.t, emp = d.emp;
+        const tagOf = { present:'<span class="tag tag-in">حاضر</span>', workedOff:'<span class="tag tag-in">عمل في إجازته</span>',
+          absent:'<span class="tag tag-abs">غائب</span>', off:'<span class="tag tag-off">إجازة أسبوعية</span>',
+          wait:'<span class="tag tag-off">لم يبدأ دوامه</span>', na:'-', future:'-' };
+        const body = d.rows.filter(x=> !(P === 'month' && x.status === 'future')).map(x=>{
+          const r = x.r;
+          return `<tr>
+            <td style="white-space:nowrap;">${dayNameOf(x.iso)} ${isoToDisplay(x.iso)}</td>
+            <td>${tagOf[x.status]}</td>
+            <td ${r?`style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeIn"`:''}>${r ? (r.timeIn||'-') : '-'}</td>
+            <td ${r?`style="cursor:pointer;text-decoration:underline;" data-edit="${r.id}|timeOut"`:''}>${r ? (r.timeOut||'لم يخرج') : '-'}</td>
+            <td style="font-weight:800;">${r ? fmtH(netHours(r)) : '-'}</td>
+            <td style="font-size:11px;">${r ? notesHtml(r) : '-'}</td>
+          </tr>`;
+        }).join('');
+        content.innerHTML = `
+          <div class="person-chips no-print">${state.employees.map(e=>`<button class="${e.name===emp.name?'btn-primary':'btn-ghost'}" data-pname="${escHtml(e.name)}">${escHtml(e.name)}</button>`).join('')}</div>
+          <div class="tabs no-print" style="margin-bottom:10px;">${Object.keys(PERSON_PERIODS).map(k=>`<div class="tab ${P===k?'active':''}" data-period="${k}">${PERSON_PERIODS[k]}</div>`).join('')}</div>
+          <div class="month-nav no-print">
+            <button class="btn-ghost" id="person-prev-btn" style="padding:8px 14px;">◀</button>
+            <span class="month-label" style="font-size:13px;">${personPeriodLabel(d.rg)}</span>
+            <button class="btn-ghost" id="person-next-btn" style="padding:8px 14px;">▶</button>
+          </div>
+          ${(d.rg.from <= todayISO() && todayISO() <= d.rg.to) ? '' : `<button class="back-link no-print" id="person-today-btn" style="display:block;margin:-6px auto 8px;">العودة لليوم</button>`}
+          <div id="person-capture-area" style="background:var(--surface);padding:10px;border-radius:12px;">
+            <div style="text-align:center;">
+              <img src="${LOGO_URL}" alt="" onerror="this.style.display='none'" style="width:60px;height:60px;border-radius:50%;object-fit:cover;">
+              <h2 style="font-size:17px;margin:6px 0 2px;">${PERSON_TITLES[P]} — ${escHtml(emp.name)}</h2>
+              <div style="font-size:14px;font-weight:800;color:var(--accent-dark);">${personPeriodLabel(d.rg)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">⏰ الدوام: ${shiftLabel(emp)} — 🏖️ الإجازة: ${offLabel(emp)}</div>
+            </div>
+            <div class="card">
+              <div class="item-row"><span>✅ أيام الحضور</span><b>${t.present}${t.workedOff ? ` <span class="tag tag-in">منها ${t.workedOff} في إجازته</span>` : ''}</b></div>
+              <div class="item-row"><span>❌ أيام الغياب</span><b style="${t.absent ? 'color:var(--danger);' : ''}">${t.absent}</b></div>
+              <div class="item-row"><span>🏖️ إجازة أسبوعية</span><b>${t.off}</b></div>
+              <div class="item-row"><span>⏱️ ساعات العمل</span><b>${t.hours.toFixed(1)} ساعة${t.present > 1 ? ` <span style="font-weight:400;color:var(--muted);font-size:12px;">(متوسط ${(t.hours/t.present).toFixed(1)})</span>` : ''}</b></div>
+              <div class="item-row"><span>⏰ التأخير</span><b style="${t.late ? 'color:var(--danger);' : ''}">${t.late ? `${fmtMins(t.late)} (${t.lateDays} يوم)` : 'لا يوجد'}</b></div>
+              <div class="item-row"><span>🚪 الخروج المبكر</span><b style="${t.early ? 'color:var(--danger);' : ''}">${t.early ? `${fmtMins(t.early)} (${t.earlyDays} يوم)` : 'لا يوجد'}</b></div>
+              ${t.noOut ? `<div class="item-row"><span>⚠️ لم يبصم خروج</span><b style="color:var(--danger);">${t.noOut}</b></div>` : ''}
+              <div style="font-size:11px;color:var(--muted);margin-top:6px;">${state.restHours > 0 ? `ساعات العمل بعد خصم ${state.restHours} ساعة راحة يوميًا.` : 'ساعات العمل = من وقت الدخول إلى وقت الخروج.'}</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>اليوم</th><th>الحالة</th><th>الدخول</th><th>الخروج</th><th>ساعات العمل</th><th>ملاحظات</th></tr></thead>
+                <tbody>${body}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actions-bar no-print" style="margin-top:14px;">
+            <button class="btn-primary" id="export-person-btn">📲 PDF وإرسال واتساب</button>
+            <button class="btn-ghost" id="print-person-btn">🖨️ طباعة</button>
+            <button class="btn-ghost" id="link-person-btn" style="flex-basis:100%;">🔗 نسخ رابط هذا التقرير</button>
+          </div>
+        `;
+        content.querySelectorAll('[data-pname]').forEach(b=>{ b.onclick = ()=>{ state.personName = b.dataset.pname; render(); }; });
+        content.querySelectorAll('[data-period]').forEach(b=>{ b.onclick = ()=>{ state.personPeriod = b.dataset.period; render(); }; });
+        document.getElementById('person-prev-btn').onclick = ()=> shiftPerson(-1);
+        document.getElementById('person-next-btn').onclick = ()=> shiftPerson(1);
+        const ptb = document.getElementById('person-today-btn'); if(ptb) ptb.onclick = ()=>{ state.personDate = todayISO(); render(); };
+        document.getElementById('export-person-btn').onclick = ()=> exportArea('person-capture-area', `تقرير-${PERSON_TITLES[P].replace('التقرير ','')}-${emp.name}-${d.rg.from}`);
+        document.getElementById('print-person-btn').onclick = ()=> window.print();
+        document.getElementById('link-person-btn').onclick = copyPersonLink;
+        content.querySelectorAll('[data-edit]').forEach(cell=>{
+          cell.onclick = ()=>{ const [recId, field] = cell.dataset.edit.split('|'); editRecordTime(recId, field); };
+        });
+      }
     } else if(state.adminTab === 'schedule'){
       const emps = state.employees;
       const rows = emps.map((e,i)=>{
