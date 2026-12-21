@@ -81,9 +81,16 @@
   @media print{ .table-wrap{overflow:visible !important;} table{font-size:11px;} td.emp-name{white-space:nowrap;} tr{page-break-inside:avoid;}
     .no-print{display:none !important;} body{background:#fff;color:#000;} .card,.table-wrap{border-color:#000;} thead th{background:#e8711a;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
   /* ===== صفحة الموظف بتصميم التطبيق ===== */
-  body.ps-mode{background:#f6f7f9;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;}
+  body.ps-mode{background:#fbf6f2;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;}
   body.ps-mode #app{padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(110px + env(safe-area-inset-bottom,0px));}
   .ps{color:#1d1d1f;}
+  .ps-hero{margin:calc(-14px - env(safe-area-inset-top,0px)) -18px 0;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 26px;background:linear-gradient(150deg,#e8692f,#b8401a);border-radius:0 0 28px 28px;color:#fff;text-align:center;}
+  .ps-logo{width:88px;height:88px;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:block;margin:0 auto 10px;object-fit:cover;}
+  .ps-hero .ps-clock,.ps-hero .ps-hello,.ps-hero .ps-shift{color:#fff;}
+  .ps-hero .ps-date{color:rgba(255,255,255,.85);}
+  .ps-hero .ps-hello{margin:12px 0 4px;}
+  .ps-mini{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;font-weight:900;color:#b8401a;}
+  .ps-mini img{width:38px;height:38px;border-radius:10px;}
   .ps-top{display:flex;justify-content:flex-start;height:54px;}
   .ps-avatar{width:56px;height:56px;border-radius:50%;background:#7d7d82;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;}
   .ps-clock{text-align:center;font-size:40px;font-weight:900;letter-spacing:1px;line-height:1.1;margin-top:-6px;}
@@ -94,7 +101,7 @@
   .ps .msg{margin:16px 0 0;}
   #remind-banner:empty{display:none;}
   .ps-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0;}
-  .ps-btn{height:76px;border-radius:16px;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(180deg,#7a5b2b,#9a8459);box-shadow:0 8px 16px rgba(122,91,43,.28);letter-spacing:.3px;}
+  .ps-btn{height:76px;border-radius:16px;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(160deg,#e8692f,#b8401a);box-shadow:0 8px 16px rgba(184,64,26,.3);letter-spacing:.3px;}
   .ps-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;}
   .ps-btn:not(:disabled):active{transform:scale(.98);}
   .ps-note{text-align:center;color:#8a8a8f;font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.7;}
@@ -114,20 +121,20 @@
   .ps-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
   .ps-wk-h{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:8px;}
   .ps-wk-nav{display:flex;gap:6px;}
-  .ps-wk-nav button{background:#fff;border:1.5px solid #1d1d1f;color:#7a5b2b;border-radius:12px;padding:3px 11px;font-size:14px;font-weight:700;}
+  .ps-wk-nav button{background:#fff;border:1.5px solid #1d1d1f;color:#c9531f;border-radius:12px;padding:3px 11px;font-size:14px;font-weight:700;}
   .ps-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
   .ps-week button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;color:#1d1d1f;font-weight:500;}
   .ps-week span{font-size:11.5px;color:#7a7a7f;white-space:nowrap;}
   .ps-week b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;}
-  .ps-week button.today b{outline:1.5px solid #c9b48a;}
-  .ps-week button.on b{background:#7a5414;color:#fff;outline:none;}
+  .ps-week button.today b{outline:1.5px solid #f2b48f;}
+  .ps-week button.on b{background:#c9531f;color:#fff;outline:none;}
   .ps-week i{width:5px;height:5px;border-radius:50%;}
   .ps-week i.has{background:#2e9e52;}
   .ps-tl{padding:34px 22px 16px;}
-  .ps-line{position:relative;height:3px;background:repeating-linear-gradient(90deg,#7a5414 0 4px,transparent 4px 7px);margin:0 8px;}
-  .ps-line::before,.ps-line::after{content:"";position:absolute;top:0;height:3px;width:16px;background:#7a5414;}
+  .ps-line{position:relative;height:3px;background:repeating-linear-gradient(90deg,#c9531f 0 4px,transparent 4px 7px);margin:0 8px;}
+  .ps-line::before,.ps-line::after{content:"";position:absolute;top:0;height:3px;width:16px;background:#c9531f;}
   .ps-line::before{right:-8px}.ps-line::after{left:-8px}
-  .ps-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#7a5414;transform:translate(50%,-50%);}
+  .ps-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#c9531f;transform:translate(50%,-50%);}
   .ps-dot em{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:20px;font-weight:900;}
   .ps-dot em.in{color:#13c08a}.ps-dot em.out{color:#e0245e}
   .ps-tl-lbl{display:flex;justify-content:space-between;margin-top:16px;gap:4px}
@@ -141,37 +148,37 @@
   .ps-legend>div{display:flex;align-items:center;gap:7px;padding:3px 0;}
   .ps-legend i{width:11px;height:11px;border-radius:3px;}
   .ps-legend b{margin-right:auto;font-weight:900;}
-  .ps-legend .tot{border-top:1px solid #eee;margin-top:4px;padding-top:6px;font-size:12px;color:#7a5b2b;white-space:nowrap;}
+  .ps-legend .tot{border-top:1px solid #eee;margin-top:4px;padding-top:6px;font-size:12px;color:#c9531f;white-space:nowrap;}
   .ps-month{display:flex;align-items:center;justify-content:center;gap:16px;margin:-6px 0 16px;}
-  .ps-month span{font-size:20px;font-weight:900;color:#7a5414;min-width:150px;text-align:center;}
-  .ps-month button{background:#fff;border:1.5px solid #d8cdb8;width:36px;height:36px;border-radius:50%;font-size:20px;color:#7a5414;}
+  .ps-month span{font-size:20px;font-weight:900;color:#c9531f;min-width:150px;text-align:center;}
+  .ps-month button{background:#fff;border:1.5px solid #f2c4a6;width:36px;height:36px;border-radius:50%;font-size:20px;color:#c9531f;}
   .ps-vt{margin:0 -18px;}
-  .ps-vh{display:grid;grid-template-columns:96px 1fr 110px;background:#d3c8b5;padding:16px 18px;font-size:17px;font-weight:900;text-align:center;}
+  .ps-vh{display:grid;grid-template-columns:96px 1fr 110px;background:#f7d9c6;padding:16px 18px;font-size:17px;font-weight:900;text-align:center;}
   .ps-vh span:first-child{text-align:right;}
-  .ps-vr{display:grid;grid-template-columns:96px 1fr 110px;align-items:center;padding:12px 18px;border-bottom:1.5px solid #ddd2bf;}
+  .ps-vr{display:grid;grid-template-columns:96px 1fr 110px;align-items:center;padding:12px 18px;border-bottom:1.5px solid #f1dccd;}
   .ps-vd{width:60px;border:1.5px solid #cfcfd4;border-radius:12px;text-align:center;padding:6px 0;line-height:1.35;}
   .ps-vd b{display:block;font-size:17px;font-weight:900}.ps-vd span{font-size:11px;color:#555}
   .ps-vn{text-align:center;font-weight:900;font-size:15px;}
   .ps-vn small{display:block;font-weight:700;color:#8a8a8f;font-size:12px}
-  .ps-vn.late,.ps-vn.early{color:#b86e00}.ps-vn.noout{color:#7a5414}.ps-vn.abs{color:#d64545}
+  .ps-vn.late,.ps-vn.early{color:#d97a00}.ps-vn.noout{color:#c9531f}.ps-vn.abs{color:#d64545}
   .ps-vx{text-align:center;font-size:12.5px;font-weight:700;color:#555;background:#efefef;border-radius:20px;padding:6px 8px;}
   .ps-empty{text-align:center;padding:40px 10px;color:#2e9e52;font-weight:800;}
   .ps-ntf{padding:8px 0;border-bottom:1px solid #eee}.ps-ntf:last-child{border:0}.ps-ntf small{color:#8a8a8f}
   .ps-set{padding:0;overflow:hidden;}
-  .ps-si{display:flex;align-items:center;gap:14px;width:100%;background:#fff;padding:16px 18px;border-bottom:1.5px solid #e6dccb;text-align:right;color:#1d1d1f;font-weight:400;border-radius:0;}
+  .ps-si{display:flex;align-items:center;gap:14px;width:100%;background:#fff;padding:16px 18px;border-bottom:1.5px solid #f3e2d6;text-align:right;color:#1d1d1f;font-weight:400;border-radius:0;}
   .ps-si:last-child{border-bottom:0;}
   .ps-si .ic{width:34px;height:34px;border:1.8px solid #1d1d1f;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none;}
   .ps-si div{flex:1;display:flex;flex-direction:column;}
   .ps-si b{font-size:17px;font-weight:900;}
   .ps-si small{font-size:14px;color:#444;}
-  .ps-si .go{font-size:22px;color:#7a5414;}
+  .ps-si .go{font-size:22px;color:#c9531f;}
   .ps-si .flag{width:40px;height:28px;border-radius:5px;background:linear-gradient(90deg,#e1261c 0 25%,transparent 25%),linear-gradient(#00843d 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);}
   .ps-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(0,0,0,.06);}
   .ps-nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#666;padding:4px 0;}
   .ps-nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .ps-nav i{width:8px;height:8px;border-radius:50%;}
-  .ps-nav button.on{color:#7a5414;}
-  .ps-nav button.on i{background:#7a5414;}
+  .ps-nav button.on{color:#c9531f;}
+  .ps-nav button.on i{background:#c9531f;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -1699,11 +1706,13 @@ function renderPersonal(app, emp){
     const worked = psWorkedMins(rec);
     const late = rec ? lateMins(rec) : 0;
     body = `
-      <div class="ps-top"><div class="ps-avatar">${escHtml(name.trim().charAt(0) || '؟')}</div></div>
-      <div class="ps-clock" id="ps-clock">${nowTimeStr()}</div>
-      <div class="ps-date">${psDateLong(todayISO())}</div>
-      <div class="ps-hello"><b>${escHtml(name)}</b>-مرحباً</div>
-      ${shiftTxt ? `<div class="ps-shift">${shiftTxt}</div>` : ''}
+      <div class="ps-hero">
+        <img class="ps-logo" src="${LOGO_URL}" alt="تنوركو" onerror="this.style.display='none'">
+        <div class="ps-clock" id="ps-clock">${nowTimeStr()}</div>
+        <div class="ps-date">${psDateLong(todayISO())}</div>
+        <div class="ps-hello"><b>${escHtml(name)}</b>-مرحباً</div>
+        ${shiftTxt ? `<div class="ps-shift">${shiftTxt}</div>` : ''}
+      </div>
       <div id="remind-banner"></div>
       ${messageBox()}
       ${isOffDay(emp, todayISO()) ? `<div class="msg msg-info">🏖️ اليوم إجازتك الأسبوعية</div>` : ''}
@@ -1747,7 +1756,7 @@ function renderPersonal(app, emp){
     const c1 = present/tot*100, c2 = c1 + absent/tot*100;
     let totalH = 0; mRecs.forEach(x => { const h = netHours(x); if(h !== null) totalH += h; });
     body = `
-      <h2 class="ps-title">لوحة القيادة</h2>
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">لوحة القيادة</h2>
       <div class="ps-card">
         <div class="ps-wk-h"><span>${MONTH_NAMES_AR[sm-1]} ${sy}</span>
           <span class="ps-wk-nav"><button data-wk="-7">‹</button><button data-wk="today">اليوم</button><button data-wk="7">›</button></span></div>
@@ -1789,7 +1798,7 @@ function renderPersonal(app, emp){
     const list = psViolations(emp, mKey);
     const notifs = state.notifications.filter(n => n.employee === name);
     body = `
-      <h2 class="ps-title">مخالفاتي</h2>
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">مخالفاتي</h2>
       <div class="ps-month"><button id="p-prev-month-btn">‹</button><span>${MONTH_NAMES_AR[m-1]}، ${y}</span><button id="p-next-month-btn">›</button></div>
       <div class="ps-vt">
         <div class="ps-vh"><span>التاريخ</span><span>المخالفة</span><span>التفاصيل</span></div>
@@ -1802,7 +1811,7 @@ function renderPersonal(app, emp){
 
   else if(tab === 'set'){
     body = `
-      <h2 class="ps-title">الإعدادات</h2>
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">الإعدادات</h2>
       <div class="ps-card ps-set">
         <div class="ps-si"><span class="ic">文</span><div><b>اللغة</b><small>العربية</small></div><span class="flag"></span></div>
         ${(!remoteEmp && emp.shiftStart && emp.shiftEnd) ? `<button class="ps-si" id="add-reminder-btn"><span class="ic">⏰</span><div><b>منبه الدوام</b><small>يُنبّهك جوالك قبل الدخول والخروج بـ ${REMIND_MIN} دقائق</small></div><span class="go">‹</span></button>` : ''}
