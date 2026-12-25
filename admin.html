@@ -80,7 +80,107 @@
   .capture-mode table{font-size:13px;}
   @media print{ .table-wrap{overflow:visible !important;} table{font-size:11px;} td.emp-name{white-space:nowrap;} tr{page-break-inside:avoid;}
     .no-print{display:none !important;} body{background:#fff;color:#000;} .card,.table-wrap{border-color:#000;} thead th{background:#e8711a;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
+  /* ===== صفحة الموظف بتصميم التطبيق ===== */
+  body.ps-mode{background:#fbf6f2;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;}
+  body.ps-mode #app{padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(110px + env(safe-area-inset-bottom,0px));}
+  .ps{color:#1d1d1f;}
+  .ps-hero{margin:calc(-14px - env(safe-area-inset-top,0px)) -18px 0;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 26px;background:linear-gradient(150deg,#e8692f,#b8401a);border-radius:0 0 28px 28px;color:#fff;text-align:center;}
+  .ps-logo{width:88px;height:88px;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:block;margin:0 auto 10px;object-fit:cover;}
+  .ps-hero .ps-clock,.ps-hero .ps-hello,.ps-hero .ps-shift{color:#fff;}
+  .ps-hero .ps-date{color:rgba(255,255,255,.85);}
+  .ps-hero .ps-hello{margin:12px 0 4px;}
+  .ps-mini{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;font-weight:900;color:#b8401a;}
+  .ps-mini img{width:38px;height:38px;border-radius:10px;}
+  .ps-top{display:flex;justify-content:flex-start;height:54px;}
+  .ps-avatar{width:56px;height:56px;border-radius:50%;background:#7d7d82;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;}
+  .ps-clock{text-align:center;font-size:40px;font-weight:900;letter-spacing:1px;line-height:1.1;margin-top:-6px;}
+  .ps-date{text-align:center;color:#8a8a8f;font-size:17px;font-weight:700;margin-top:4px;}
+  .ps-hello{text-align:center;font-size:22px;margin:22px 0 6px;}
+  .ps-hello b{font-weight:900;}
+  .ps-shift{text-align:center;font-size:14.5px;font-weight:800;color:#1d1d1f;margin:10px 0 0;}
+  .ps .msg{margin:16px 0 0;}
+  #remind-banner:empty{display:none;}
+  .ps-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0;}
+  .ps-btn{height:76px;border-radius:16px;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(160deg,#e8692f,#b8401a);box-shadow:0 8px 16px rgba(184,64,26,.3);letter-spacing:.3px;}
+  .ps-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;}
+  .ps-btn:not(:disabled):active{transform:scale(.98);}
+  .ps-note{text-align:center;color:#8a8a8f;font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.7;}
+  .ps-h{text-align:center;font-size:20px;font-weight:900;margin:30px 0 0;padding-bottom:8px;border-bottom:1.5px solid #1d1d1f;}
+  .ps-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;}
+  .ps-grid>div{text-align:center;padding:6px 4px;display:flex;flex-direction:column;gap:2px;}
+  .ps-grid>div+div{border-right:1.5px solid #1d1d1f;}
+  .ps-grid span{font-size:18px;font-weight:700;}
+  .ps-grid b{font-size:24px;font-weight:900;letter-spacing:.5px;}
+  .ps-grid small{font-size:12px;font-weight:800;}
+  .ps-grid small.bad{color:#d64545;}
+  .ps-grid.in-card{margin-top:4px;}
+  .ps-grid.in-card span{color:#9a9a9f;font-size:16px;}
+  .ps-grid.in-card b{font-size:22px;}
+  .ps-title{text-align:center;font-size:22px;font-weight:900;margin:8px 0 22px;color:#1d1d1f;}
+  .ps-h2{font-size:18px;font-weight:900;margin:22px 0 10px;}
+  .ps-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+  .ps-wk-h{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:8px;}
+  .ps-wk-nav{display:flex;gap:6px;}
+  .ps-wk-nav button{background:#fff;border:1.5px solid #1d1d1f;color:#c9531f;border-radius:12px;padding:3px 11px;font-size:14px;font-weight:700;}
+  .ps-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .ps-week button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;color:#1d1d1f;font-weight:500;}
+  .ps-week span{font-size:11.5px;color:#7a7a7f;white-space:nowrap;}
+  .ps-week b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;}
+  .ps-week button.today b{outline:1.5px solid #f2b48f;}
+  .ps-week button.on b{background:#c9531f;color:#fff;outline:none;}
+  .ps-week i{width:5px;height:5px;border-radius:50%;}
+  .ps-week i.has{background:#2e9e52;}
+  .ps-tl{padding:34px 22px 16px;}
+  .ps-line{position:relative;height:3px;background:repeating-linear-gradient(90deg,#c9531f 0 4px,transparent 4px 7px);margin:0 8px;}
+  .ps-line::before,.ps-line::after{content:"";position:absolute;top:0;height:3px;width:16px;background:#c9531f;}
+  .ps-line::before{right:-8px}.ps-line::after{left:-8px}
+  .ps-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#c9531f;transform:translate(50%,-50%);}
+  .ps-dot em{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:20px;font-weight:900;}
+  .ps-dot em.in{color:#13c08a}.ps-dot em.out{color:#e0245e}
+  .ps-tl-lbl{display:flex;justify-content:space-between;margin-top:16px;gap:4px}
+  .ps-tl-lbl span{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);border-radius:14px;padding:3px 9px;font-size:12.5px;direction:ltr;}
+  .ps-hr{border:0;border-top:1.5px solid #1d1d1f;margin:12px 20px;}
+  .ps-kpi{display:flex;align-items:center;gap:16px;}
+  .ps-donut{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;}
+  .ps-donut>div{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:900;line-height:1.1;}
+  .ps-donut small{font-size:11px;color:#8a8a8f;font-weight:700;}
+  .ps-legend{flex:1;font-size:14px;font-weight:700;}
+  .ps-legend>div{display:flex;align-items:center;gap:7px;padding:3px 0;}
+  .ps-legend i{width:11px;height:11px;border-radius:3px;}
+  .ps-legend b{margin-right:auto;font-weight:900;}
+  .ps-legend .tot{border-top:1px solid #eee;margin-top:4px;padding-top:6px;font-size:12px;color:#c9531f;white-space:nowrap;}
+  .ps-month{display:flex;align-items:center;justify-content:center;gap:16px;margin:-6px 0 16px;}
+  .ps-month span{font-size:20px;font-weight:900;color:#c9531f;min-width:150px;text-align:center;}
+  .ps-month button{background:#fff;border:1.5px solid #f2c4a6;width:36px;height:36px;border-radius:50%;font-size:20px;color:#c9531f;}
+  .ps-vt{margin:0 -18px;}
+  .ps-vh{display:grid;grid-template-columns:96px 1fr 110px;background:#f7d9c6;padding:16px 18px;font-size:17px;font-weight:900;text-align:center;}
+  .ps-vh span:first-child{text-align:right;}
+  .ps-vr{display:grid;grid-template-columns:96px 1fr 110px;align-items:center;padding:12px 18px;border-bottom:1.5px solid #f1dccd;}
+  .ps-vd{width:60px;border:1.5px solid #cfcfd4;border-radius:12px;text-align:center;padding:6px 0;line-height:1.35;}
+  .ps-vd b{display:block;font-size:17px;font-weight:900}.ps-vd span{font-size:11px;color:#555}
+  .ps-vn{text-align:center;font-weight:900;font-size:15px;}
+  .ps-vn small{display:block;font-weight:700;color:#8a8a8f;font-size:12px}
+  .ps-vn.late,.ps-vn.early{color:#d97a00}.ps-vn.noout{color:#c9531f}.ps-vn.abs{color:#d64545}
+  .ps-vx{text-align:center;font-size:12.5px;font-weight:700;color:#555;background:#efefef;border-radius:20px;padding:6px 8px;}
+  .ps-empty{text-align:center;padding:40px 10px;color:#2e9e52;font-weight:800;}
+  .ps-ntf{padding:8px 0;border-bottom:1px solid #eee}.ps-ntf:last-child{border:0}.ps-ntf small{color:#8a8a8f}
+  .ps-set{padding:0;overflow:hidden;}
+  .ps-si{display:flex;align-items:center;gap:14px;width:100%;background:#fff;padding:16px 18px;border-bottom:1.5px solid #f3e2d6;text-align:right;color:#1d1d1f;font-weight:400;border-radius:0;}
+  .ps-si:last-child{border-bottom:0;}
+  .ps-si .ic{width:34px;height:34px;border:1.8px solid #1d1d1f;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none;}
+  .ps-si div{flex:1;display:flex;flex-direction:column;}
+  .ps-si b{font-size:17px;font-weight:900;}
+  .ps-si small{font-size:14px;color:#444;}
+  .ps-si .go{font-size:22px;color:#c9531f;}
+  .ps-si .flag{width:40px;height:28px;border-radius:5px;background:linear-gradient(90deg,#e1261c 0 25%,transparent 25%),linear-gradient(#00843d 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);}
+  .ps-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(0,0,0,.06);}
+  .ps-nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#666;padding:4px 0;}
+  .ps-nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .ps-nav i{width:8px;height:8px;border-radius:50%;}
+  .ps-nav button.on{color:#c9531f;}
+  .ps-nav button.on i{background:#c9531f;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="app"><div style="text-align:center;padding:60px 0;">جارِ التحميل...</div></div>
@@ -121,7 +221,7 @@ const LOGO_URL = 'logo.png';
 const EMPLOYEES_KEY = 'attendance_employees';
 const RECORDS_KEY = 'attendance_records';
 const ADMIN_PASS_KEY = 'attendance_admin_pass';
-const APP_VERSION = 'v13';
+const APP_VERSION = 'v14';
 const APP_MODE = 'admin'; // 'staff' = صفحة الموظفين (روابط خاصة فقط) | 'admin' = ملف الإدارة
 const MIN_STAY_MIN = 60; // زر الخروج يظهر بعد ساعة من تسجيل الدخول
 const REMIND_MIN = 5;
@@ -1558,6 +1658,198 @@ function messageBox(){
   return `<div class="msg ${cls}">${state.message.text}</div>`;
 }
 
+// ===== صفحة الموظف (الرابط الخاص) — تصميم تطبيق: الرئيسية / لوحة القيادة / مخالفاتي / الإعدادات =====
+const PS_DAYS_SHORT = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+let psClockTimer = null;
+function psHM(mins){ if(mins === null || mins === undefined || isNaN(mins)) return '--:--'; mins = Math.max(0, Math.round(mins)); return pad(Math.floor(mins/60)) + ':' + pad(mins % 60); }
+function psDateLong(iso){ const [y,m,d] = iso.split('-').map(Number); return `${DAY_NAMES_AR[weekdayOf(iso)]}، ${d} ${MONTH_NAMES_AR[m-1]}`; }
+function psWorkedMins(rec){
+  if(!rec || !rec.timeIn) return null;
+  if(rec.timeOut){ const h = netHours(rec); return h === null ? null : h*60; }
+  const [y,m,d] = rec.date.split('-').map(Number), [ty,tm,td] = todayISO().split('-').map(Number);
+  const a = toMins(rec.timeIn), b = toMins(nowTimeStr());
+  const diff = (new Date(ty,tm-1,td).getTime() - new Date(y,m-1,d).getTime())/60000 + b - a;
+  return diff < 0 ? null : diff;
+}
+function psShiftMins(emp){ const h = shiftHours(emp); return h === null ? null : h*60; }
+function psExpectedOut(emp, rec){
+  const sm = psShiftMins(emp);
+  if(rec && rec.timeIn && sm !== null) return addMinsStr(rec.timeIn, Math.round(sm));
+  return emp.shiftEnd || '--:--';
+}
+function psRecOn(name, iso){ return state.records.find(r => r.employee === name && r.date === iso) || null; }
+function psViolations(emp, mKey){
+  const name = emp.name, today = todayISO(), out = [];
+  state.records.filter(r => r.employee === name && monthKey(r.date) === mKey).forEach(r => {
+    const L = lateMins(r), E = earlyMins(r);
+    if(L > 0) out.push({ date:r.date, t:'دخول متأخر', d:fmtMins(L), at:r.timeIn, k:'late' });
+    if(r.timeIn && !r.timeOut && r.date < today) out.push({ date:r.date, t:'لم يسجّل الخروج', d:'الدخول ' + r.timeIn, k:'noout' });
+    if(E > 0) out.push({ date:r.date, t:'خروج مبكر', d:fmtMins(E), at:r.timeOut, k:'early' });
+  });
+  const ms = monthStats(emp, mKey), [y,m] = mKey.split('-');
+  ms.absentDates.forEach(s => { const d = s.split('/')[0]; out.push({ date:`${y}-${m}-${pad(+d)}`, t:'غياب', d:'لم يسجّل حضور', k:'abs' }); });
+  return out.sort((a,b) => b.date.localeCompare(a.date));
+}
+
+function renderPersonal(app, emp){
+  const name = emp.name;
+  const tab = state.pTab || 'home';
+  const rec = todaysRecordFor(name);
+  const remoteEmp = isRemoteEmp(emp);
+  const canIn = !remoteEmp && !rec;
+  const canOut = !remoteEmp && rec && rec.timeIn && !rec.timeOut;
+  const outWait = canOut ? minStayLeft(rec) : 0;
+  const shiftTxt = (emp.shiftStart && emp.shiftEnd) ? `دوامك (${emp.shiftStart} - ${emp.shiftEnd}${shiftHours(emp)!==null ? ' • ' + psHM(psShiftMins(emp)) + ' ساعة' : ''})` : '';
+  let body = '';
+
+  if(tab === 'home'){
+    const worked = psWorkedMins(rec);
+    const late = rec ? lateMins(rec) : 0;
+    body = `
+      <div class="ps-hero">
+        <img class="ps-logo" src="${LOGO_URL}" alt="تنوركو" onerror="this.style.display='none'">
+        <div class="ps-clock" id="ps-clock">${nowTimeStr()}</div>
+        <div class="ps-date">${psDateLong(todayISO())}</div>
+        <div class="ps-hello"><b>${escHtml(name)}</b>-مرحباً</div>
+        ${shiftTxt ? `<div class="ps-shift">${shiftTxt}</div>` : ''}
+      </div>
+      <div id="remind-banner"></div>
+      ${messageBox()}
+      ${isOffDay(emp, todayISO()) ? `<div class="msg msg-info">🏖️ اليوم إجازتك الأسبوعية</div>` : ''}
+      ${remoteEmp ? `<div class="msg msg-info">🌐 تبصيم عن بعد — تبصيمك يُسجَّل تلقائيًا، ولا تحتاج أن تبصم.</div>` : ''}
+      <div class="ps-btns">
+        <button class="ps-btn" id="clockin-btn" ${(!canIn || state.busy) ? 'disabled' : ''}>الوصول</button>
+        <button class="ps-btn" id="clockout-btn" ${(!canOut || outWait > 0 || state.busy) ? 'disabled' : ''}>المغادرة</button>
+      </div>
+      ${(canOut && outWait > 0) ? `<div class="ps-note">⏳ زر المغادرة يتفعّل بعد ${fmtMins(outWait)} (الساعة ${addMinsStr(rec.timeIn, MIN_STAY_MIN)})</div>` : ''}
+      ${remoteEmp ? '' : `<div class="ps-note">${emp.anywhere ? '📍 يمكنك التبصيم من أي مكان' : '📍 التبصيم مسموح من داخل المطعم فقط'}</div>`}
+      <h3 class="ps-h">حضور اليوم</h3>
+      <div class="ps-grid">
+        <div><span>تم تسجيل الدخول</span><b>${rec && rec.timeIn ? rec.timeIn : '--:--'}</b>${late ? `<small class="bad">تأخير ${fmtMins(late)}</small>` : ''}</div>
+        <div><span>تم تسجيل الخروج</span><b>${rec && rec.timeOut ? rec.timeOut : '--:--'}</b></div>
+      </div>
+      <div class="ps-grid">
+        <div><span>متوقع الدخول</span><b>${emp.shiftStart || '--:--'}</b></div>
+        <div><span>متوقع الخروج</span><b>${psExpectedOut(emp, rec)}</b></div>
+      </div>
+      <h3 class="ps-h">ملخص</h3>
+      <div class="ps-grid">
+        <div><span>وقت العمل</span><b id="ps-worked">${psHM(worked)}</b></div>
+        <div><span>الساعات المستحقة</span><b>${psHM(psShiftMins(emp))}</b></div>
+      </div>`;
+  }
+
+  else if(tab === 'dash'){
+    const sel = state.pDay || todayISO();
+    const [sy,sm,sd] = sel.split('-').map(Number);
+    const selDt = new Date(sy, sm-1, sd), wd = (selDt.getDay() + 6) % 7; // الأسبوع يبدأ الاثنين
+    const week = [...Array(7)].map((_,i) => { const d = new Date(sy, sm-1, sd - wd + i); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; });
+    const r = psRecOn(name, sel) || (sel === todayISO() ? rec : null);
+    const pos = t => { const m = toMins(t); return m === null ? null : (m/1440*100); };
+    const pIn = r ? pos(r.timeIn) : null, pOut = r ? pos(r.timeOut) : null;
+    const worked = psWorkedMins(r);
+    const mKey = monthKey(sel), ms = monthStats(emp, mKey);
+    const mRecs = state.records.filter(x => x.employee === name && monthKey(x.date) === mKey);
+    const lateDays = mRecs.filter(x => lateMins(x) > 0).length;
+    const present = mRecs.length, absent = ms.absent, off = ms.off;
+    const tot = present + absent + off || 1;
+    const c1 = present/tot*100, c2 = c1 + absent/tot*100;
+    let totalH = 0; mRecs.forEach(x => { const h = netHours(x); if(h !== null) totalH += h; });
+    body = `
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">لوحة القيادة</h2>
+      <div class="ps-card">
+        <div class="ps-wk-h"><span>${MONTH_NAMES_AR[sm-1]} ${sy}</span>
+          <span class="ps-wk-nav"><button data-wk="-7">‹</button><button data-wk="today">اليوم</button><button data-wk="7">›</button></span></div>
+        <div class="ps-week">${week.map(iso => { const [,,d] = iso.split('-').map(Number); const has = !!psRecOn(name, iso);
+          return `<button data-day="${iso}" class="${iso===sel?'on':''} ${iso===todayISO()?'today':''}"><span>${PS_DAYS_SHORT[weekdayOf(iso)]}</span><b>${d}</b><i class="${has?'has':''}"></i></button>`; }).join('')}</div>
+      </div>
+      <h3 class="ps-h2">خط الزمن للحضور</h3>
+      <div class="ps-card ps-tl">
+        <div class="ps-line">
+          <span class="ps-dot" style="right:0"></span><span class="ps-dot" style="right:100%"></span>
+          ${pIn !== null ? `<span class="ps-dot" style="right:${pIn}%"><em class="in">↘</em></span>` : ''}
+          ${pOut !== null ? `<span class="ps-dot" style="right:${pOut}%"><em class="out">↗</em></span>` : ''}
+        </div>
+        <div class="ps-tl-lbl"><span>Hr 0</span>${r && r.timeIn ? `<span>${r.timeIn}:00</span>` : ''}${r && r.timeOut ? `<span>${r.timeOut}:00</span>` : ''}<span>Hr 24</span></div>
+      </div>
+      <h3 class="ps-h2">ملخص الحضور — ${DAY_NAMES_AR[weekdayOf(sel)]} ${isoToDisplay(sel)}</h3>
+      <div class="ps-card">
+        ${shiftTxt ? `<div class="ps-shift" style="margin:0 0 6px">${shiftTxt}</div>` : ''}
+        ${isOffDay(emp, sel) ? `<div class="ps-note" style="margin:0 0 6px">🏖️ يوم إجازتك الأسبوعية</div>` : ''}
+        <div class="ps-grid in-card"><div><span>تم تسجيل الدخول</span><b>${r && r.timeIn ? r.timeIn : '--:--'}</b></div><div><span>تم تسجيل الخروج</span><b>${r && r.timeOut ? r.timeOut : '--:--'}</b></div></div>
+        <hr class="ps-hr">
+        <div class="ps-grid in-card"><div><span>وقت العمل</span><b>${psHM(worked)}</b></div><div><span>الساعات المستحقة</span><b>${psHM(psShiftMins(emp))}</b></div></div>
+      </div>
+      <h3 class="ps-h2">مؤشرات الأداء الشهرية (الأيام) — ${monthLabel(mKey)}</h3>
+      <div class="ps-card ps-kpi">
+        <div class="ps-donut" style="background:conic-gradient(#1f5c22 0 ${c1}%, #d64545 ${c1}% ${c2}%, #8bc77b ${c2}% 100%)"><div>${present}<small>يوم حضور</small></div></div>
+        <div class="ps-legend">
+          <div><i style="background:#1f5c22"></i>حضور<b>${present}</b></div>
+          <div><i style="background:#d64545"></i>غياب<b>${absent}</b></div>
+          <div><i style="background:#8bc77b"></i>إجازة<b>${off}</b></div>
+          <div><i style="background:#c9a227"></i>أيام تأخير<b>${lateDays}</b></div>
+          <div class="tot">إجمالي ساعات الشهر<b>${totalH.toFixed(1)} ساعة</b></div>
+        </div>
+      </div>`;
+  }
+
+  else if(tab === 'viol'){
+    const mKey = state.currentMonth, [y,m] = mKey.split('-').map(Number);
+    const list = psViolations(emp, mKey);
+    const notifs = state.notifications.filter(n => n.employee === name);
+    body = `
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">مخالفاتي</h2>
+      <div class="ps-month"><button id="p-prev-month-btn">‹</button><span>${MONTH_NAMES_AR[m-1]}، ${y}</span><button id="p-next-month-btn">›</button></div>
+      <div class="ps-vt">
+        <div class="ps-vh"><span>التاريخ</span><span>المخالفة</span><span>التفاصيل</span></div>
+        ${list.length ? list.map(v => { const [,,d] = v.date.split('-').map(Number);
+          return `<div class="ps-vr"><div class="ps-vd"><b>${d}</b><span>${PS_DAYS_SHORT[weekdayOf(v.date)]}</span></div><div class="ps-vn ${v.k}">${v.t}${v.at ? `<small>${v.at}</small>` : ''}</div><div class="ps-vx">${v.d}</div></div>`; }).join('')
+          : `<div class="ps-empty">✅ ما عندك مخالفات بهذا الشهر</div>`}
+      </div>
+      ${notifs.length ? `<h3 class="ps-h2">📣 تنبيهات من الإدارة</h3><div class="ps-card">${notifs.map(n => `<div class="ps-ntf"><small>${isoToDisplay(n.date)} ${n.time||''}</small><div>${n.message}</div></div>`).join('')}</div>` : ''}`;
+  }
+
+  else if(tab === 'set'){
+    body = `
+      <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">الإعدادات</h2>
+      <div class="ps-card ps-set">
+        <div class="ps-si"><span class="ic">文</span><div><b>اللغة</b><small>العربية</small></div><span class="flag"></span></div>
+        ${(!remoteEmp && emp.shiftStart && emp.shiftEnd) ? `<button class="ps-si" id="add-reminder-btn"><span class="ic">⏰</span><div><b>منبه الدوام</b><small>يُنبّهك جوالك قبل الدخول والخروج بـ ${REMIND_MIN} دقائق</small></div><span class="go">‹</span></button>` : ''}
+        <div class="ps-si"><span class="ic">📍</span><div><b>مكان التبصيم</b><small>${remoteEmp ? 'تبصيم عن بعد (تلقائي)' : emp.anywhere ? 'من أي مكان' : 'من داخل المطعم فقط'}</small></div></div>
+        <div class="ps-si"><span class="ic">🗓️</span><div><b>الإجازة الأسبوعية</b><small>${offLabel(emp)}</small></div></div>
+        <button class="ps-si" id="ps-reload"><span class="ic">🔄</span><div><b>تحديث الصفحة</b><small>إذا ما ظهر آخر تبصيم</small></div><span class="go">‹</span></button>
+        <div class="ps-si"><span class="ic">ⓘ</span><div><b>إصدار التطبيق</b><small dir="ltr" style="text-align:right">${APP_VERSION}</small></div></div>
+      </div>`;
+  }
+
+  app.innerHTML = `<div class="ps">${body}</div>
+    <nav class="ps-nav">
+      <button data-ptab="set" class="${tab==='set'?'on':''}" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 2.2 3-.4.6 2.9 2.7 1.4-1.1 2.8 1.1 2.8-2.7 1.4-.6 2.9-3-.4-2 2.2-2-2.2-3 .4-.6-2.9-2.7-1.4L4.8 12 3.7 9.2l2.7-1.4.6-2.9 3 .4z"/></svg><i></i></button>
+      <button data-ptab="viol" class="${tab==='viol'?'on':''}" aria-label="مخالفاتي"><svg viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.01"/></svg><i></i></button>
+      <button data-ptab="dash" class="${tab==='dash'?'on':''}" aria-label="لوحة القيادة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17"/></svg><i></i></button>
+      <button data-ptab="home" class="${tab==='home'?'on':''}" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 16v-4M12 16V8M15.5 16v-6"/></svg><i></i></button>
+    </nav>`;
+
+  app.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { state.pTab = b.dataset.ptab; if(b.dataset.ptab === 'dash' && !state.pDay) state.pDay = todayISO(); state.message = null; render(); window.scrollTo(0,0); });
+  app.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { state.pDay = b.dataset.day; render(); });
+  app.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => {
+    if(b.dataset.wk === 'today'){ state.pDay = todayISO(); }
+    else { const [y,m,d] = (state.pDay || todayISO()).split('-').map(Number); const n = new Date(y, m-1, d + (+b.dataset.wk)); state.pDay = `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`; }
+    render(); });
+  const inBtn = document.getElementById('clockin-btn'); if(inBtn) inBtn.onclick = () => clockIn(name);
+  const outBtn = document.getElementById('clockout-btn'); if(outBtn) outBtn.onclick = () => clockOut(name);
+  const pp = document.getElementById('p-prev-month-btn'); if(pp) pp.onclick = () => shiftMonth(-1);
+  const pn = document.getElementById('p-next-month-btn'); if(pn) pn.onclick = () => shiftMonth(1);
+  const rb = document.getElementById('add-reminder-btn'); if(rb) rb.onclick = downloadReminders;
+  const rl = document.getElementById('ps-reload'); if(rl) rl.onclick = () => location.reload();
+  if(tab === 'home') startReminderWatch();
+  if(!psClockTimer) psClockTimer = setInterval(() => {
+    const c = document.getElementById('ps-clock'); if(c) c.textContent = nowTimeStr();
+    const w = document.getElementById('ps-worked');
+    if(w && state.view === 'personal'){ const e = state.employees.find(x => x.token && x.token === state.personalToken); if(e) w.textContent = psHM(psWorkedMins(todaysRecordFor(e.name))); }
+  }, 5000);
+}
+
 function App(){
   const app = document.getElementById('app');
   app.dataset.rendered = '1';
@@ -1597,84 +1889,11 @@ function App(){
     return;
   }
 
+  document.body.classList.toggle('ps-mode', state.view === 'personal');
   if(state.view === 'personal'){
     const emp = state.employees.find(e => e.token && e.token === state.personalToken);
     if(!emp){ state.view = 'personal-invalid'; App(); return; }
-    const name = emp.name;
-    const rec = todaysRecordFor(name);
-    const remoteEmp = isRemoteEmp(emp);
-    const canIn = !remoteEmp && !rec;
-    const canOut = !remoteEmp && rec && rec.timeIn && !rec.timeOut;
-    const done = !remoteEmp && rec && rec.timeIn && rec.timeOut;
-    const outWait = canOut ? minStayLeft(rec) : 0;
-    const myRecs = recordsForMonth(state.currentMonth).filter(r=>r.employee===name).sort((a,b)=>a.date.localeCompare(b.date));
-    let totalHours = 0;
-    myRecs.forEach(r=>{ const h = netHours(r); if(h !== null) totalHours += h; });
-    const myNotifs = state.notifications.filter(n=>n.employee===name);
-    const ms = monthStats(emp, state.currentMonth);
-    const rowsHtml = myRecs.length === 0
-      ? `<tr><td colspan="5" style="padding:14px;color:var(--muted);">لا توجد سجلات بهذا الشهر</td></tr>`
-      : myRecs.map(r=>`<tr><td>${dayNameOf(r.date)} ${isoToDisplay(r.date)}</td><td>${r.timeIn||'-'}</td><td>${r.timeOut||'-'}</td><td>${fmtH(netHours(r))}</td><td style="font-size:11px;">${notesHtml(r)}</td></tr>`).join('');
-    app.innerHTML = `
-      ${header('مرحبًا ' + name)}
-      <div id="remind-banner"></div>
-      ${messageBox()}
-      <div class="card" style="text-align:center;">
-        <div style="font-size:19px;font-weight:900;margin-bottom:6px;">${name}</div>
-        <div class="clock-now">🕒 الوقت الآن: ${nowTimeStr()} — ${dayNameOf(todayISO())} ${isoToDisplay(todayISO())}</div>
-        ${emp.shiftStart ? `<div style="color:var(--muted);font-size:13px;margin:-8px 0 12px;">⏰ دوامك: ${shiftLabel(emp)}</div>` : ''}
-        ${isOffDay(emp, todayISO()) ? `<div class="msg msg-info">🏖️ اليوم إجازتك الأسبوعية</div>` : ''}
-        ${remoteEmp ? `<div class="msg msg-info" style="margin:0;">🌐 تبصيم عن بعد<br>تبصيمك يُسجَّل تلقائيًا، ولا تحتاج أن تبصم.</div>` : ''}
-        ${(!remoteEmp && rec && rec.timeIn && !rec.timeOut) ? `<div class="msg msg-success">✅ تم تسجيل دخولك ${rec.date !== todayISO() ? 'أمس ' : ''}الساعة ${rec.timeIn}<br><span style="font-weight:400;font-size:12px;">بصّم الخروج عند انتهاء دوامك فقط.</span></div>` : ''}
-        ${done ? `<p style="color:var(--muted);font-size:14px;">تم تسجيل الدخول والخروج لهذا اليوم<br>(${rec.timeIn} → ${rec.timeOut})</p>` : ''}
-        ${canIn ? `<button class="big btn-good" id="clockin-btn" style="margin-bottom:10px;" ${state.busy?'disabled':''}>🟢 تسجيل دخول</button>` : ''}
-        ${(canOut && outWait === 0) ? `<button class="big btn-danger" id="clockout-btn" ${state.busy?'disabled':''}>🔴 تسجيل خروج</button>` : ''}
-        ${(canOut && outWait > 0) ? `<div class="msg msg-info" style="margin:0;">⏳ يظهر زر تسجيل الخروج بعد ${fmtMins(outWait)}<br><span style="font-weight:400;font-size:12px;">الساعة ${addMinsStr(rec.timeIn, MIN_STAY_MIN)}</span></div>` : ''}
-        ${remoteEmp ? '' : `<p style="color:var(--muted);font-size:12px;margin:12px 0 0;">${emp.anywhere ? '📍 يمكنك التبصيم من أي مكان' : '📍 التبصيم مسموح من داخل المطعم فقط'}</p>`}
-      </div>
-      ${(!remoteEmp && emp.shiftStart && emp.shiftEnd) ? `
-      <div class="card no-print">
-        <b style="font-size:14px;">⏰ منبه الدوام</b>
-        <p style="color:var(--muted);font-size:12.5px;line-height:1.8;margin:6px 0 10px;">يُنبّهك جوالك قبل دخولك وقبل خروجك بـ ${REMIND_MIN} دقائق، في كل يوم عمل (بدون يوم إجازتك). أضفه مرة واحدة فقط.</p>
-        <button class="big btn-ghost" id="add-reminder-btn" style="margin-bottom:0;">📅 إضافة المنبه إلى جوالي</button>
-      </div>` : ''}
-      <div class="month-nav no-print">
-        <button class="btn-ghost" id="p-prev-month-btn" style="padding:8px 14px;">◀</button>
-        <span class="month-label">${monthLabel(state.currentMonth)}</span>
-        <button class="btn-ghost" id="p-next-month-btn" style="padding:8px 14px;">▶</button>
-      </div>
-      <div class="card" style="text-align:center;">
-        <div style="font-size:14px;color:var(--muted);">إجمالي ساعات العمل هذا الشهر</div>
-        <div style="font-size:26px;font-weight:900;color:var(--accent);">${totalHours.toFixed(1)} ساعة</div>
-        <div class="totals-line">${myRecs.length} يوم حضور${restNote()}</div>
-        <div style="font-size:12px;margin-top:6px;">${ms.absent>0?`<span class="tag tag-abs">غياب ${ms.absent} يوم</span> `:''}<span class="tag tag-off">إجازة ${ms.off} يوم (${offLabel(emp)})</span></div>
-        ${(()=>{ const L=myRecs.reduce((a,r)=>a+lateMins(r),0), E=myRecs.reduce((a,r)=>a+earlyMins(r),0);
-          return (L?`<div style="color:var(--danger);font-size:13px;margin-top:6px;">إجمالي التأخير: ${fmtMins(L)}</div>`:'') + (E?`<div style="color:var(--danger);font-size:13px;margin-top:3px;">إجمالي الخروج المبكر: ${fmtMins(E)}</div>`:''); })()}
-      </div>
-      ${myNotifs.length > 0 ? `
-        <div class="card" style="border-color:var(--danger);">
-          <b style="font-size:14px;color:var(--danger);">📣 تنبيهات من الإدارة</b>
-          ${myNotifs.map(n=>`<div class="item-row" style="display:block;"><div style="color:var(--muted);font-size:12px;">${isoToDisplay(n.date)} ${n.time}</div><div>${n.message}</div></div>`).join('')}
-        </div>` : ''}
-      <div class="card">
-        <b style="font-size:14px;">تفاصيل الأيام</b>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table>
-            <thead><tr><th>اليوم</th><th>الدخول</th><th>الخروج</th><th>ساعات العمل</th><th>ملاحظات</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-      </div>
-    `;
-    const pinIn = document.getElementById('clock-pin-input');
-    if(pinIn) pinIn.oninput = (e)=>{ state.clockPin = e.target.value; };
-    const inBtn = document.getElementById('clockin-btn'); if(inBtn) inBtn.onclick = ()=> clockIn(name);
-    const outBtn = document.getElementById('clockout-btn'); if(outBtn) outBtn.onclick = ()=> clockOut(name);
-    app.insertAdjacentHTML('beforeend', `<div dir="ltr" style="text-align:center;font-size:10px;color:var(--muted);margin-top:6px;">${APP_VERSION} • <a href="#" onclick="location.reload();return false;" style="color:var(--accent-dark);">🔄 تحديث الصفحة</a></div>`);
-    const _rb = document.getElementById('add-reminder-btn'); if(_rb) _rb.onclick = downloadReminders;
-    startReminderWatch();
-    document.getElementById('p-prev-month-btn').onclick = ()=> shiftMonth(-1);
-    document.getElementById('p-next-month-btn').onclick = ()=> shiftMonth(1);
+    renderPersonal(app, emp);
     return;
   }
 
