@@ -1042,13 +1042,16 @@ async function addManualRecord(){
   const name = prompt(`اسم الموظف بالضبط (من: ${namesList}):`);
   if(!name || !findEmployee(name.trim())) { if(name!==null) alert('اسم غير موجود بالقائمة.'); return; }
   const date = prompt('التاريخ (YYYY-MM-DD):', state.adminTab==='daily' ? state.currentDay : todayISO()) || todayISO();
+  const dm = String(date).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim().match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+  if(!dm){ alert('اكتب التاريخ بهذا الشكل: 2026-12-02'); return; }
+  const dateN = `${dm[1]}-${pad(+dm[2])}-${pad(+dm[3])}`;
   const timeIn = prompt('وقت الدخول (HH:MM):', '08:00');
   if(timeIn === null) return;
   const timeOut = prompt('وقت الخروج (HH:MM) — اتركه فاضي لو لسا ما انصرف:', '') || null;
   const nIn = normTime(timeIn), nOut = timeOut ? normTime(timeOut) : null;
   if(!nIn || (timeOut && !nOut)){ alert('اكتب الوقت بهذا الشكل: 13:30 أو 01:00'); return; }
   await mutateRecords(records=>{
-    records.push({ id: uid(), employee: name.trim(), date, timeIn: nIn, timeOut: nOut, manual:true });
+    records.push({ id: uid(), employee: name.trim(), date: dateN, timeIn: nIn, timeOut: nOut, manual:true });
   });
   render();
 }
@@ -1738,6 +1741,10 @@ function renderPersonal(app, emp){
 
   if(tab === 'home'){
     const worked = psWorkedMins(rec);
+    const curMKey = monthKey(todayISO());
+    const curRecs = state.records.filter(x => x.employee === name && monthKey(x.date) === curMKey);
+    let curMonthMins = 0; curRecs.forEach(x => { const h = netHours(x); if(h !== null && !isNaN(h)) curMonthMins += h*60; });
+    const curMonthDays = curRecs.length;
     const late = rec ? lateMins(rec) : 0;
     body = `
       <div class="ps-hero">
@@ -1769,6 +1776,10 @@ function renderPersonal(app, emp){
       <div class="ps-grid">
         <div><span>وقت العمل</span><b id="ps-worked">${psHM(worked)}</b></div>
         <div><span>الساعات المستحقة</span><b>${psHM(psShiftMins(emp))}</b></div>
+      </div>
+      <div class="ps-grid">
+        <div><span>ساعات هذا الشهر</span><b>${psHM(curMonthMins)}</b></div>
+        <div><span>أيام الحضور</span><b>${curMonthDays}</b></div>
       </div>`;
   }
 
