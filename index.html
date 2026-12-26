@@ -1722,7 +1722,7 @@ function renderPersonal(app, emp){
         <button class="ps-btn" id="clockout-btn" ${(!canOut || outWait > 0 || state.busy) ? 'disabled' : ''}>المغادرة</button>
       </div>
       ${(canOut && outWait > 0) ? `<div class="ps-note">⏳ زر المغادرة يتفعّل بعد ${fmtMins(outWait)} (الساعة ${addMinsStr(rec.timeIn, MIN_STAY_MIN)})</div>` : ''}
-      ${remoteEmp ? '' : `<div class="ps-note">${emp.anywhere ? '📍 يمكنك التبصيم من أي مكان' : '📍 التبصيم مسموح من داخل المطعم فقط'}</div>`}
+      ${(remoteEmp || emp.anywhere) ? '' : `<div class="ps-note">📍 التبصيم مسموح من داخل المطعم فقط</div>`}
       <h3 class="ps-h">حضور اليوم</h3>
       <div class="ps-grid">
         <div><span>تم تسجيل الدخول</span><b>${rec && rec.timeIn ? rec.timeIn : '--:--'}</b>${late ? `<small class="bad">تأخير ${fmtMins(late)}</small>` : ''}</div>
@@ -1815,7 +1815,7 @@ function renderPersonal(app, emp){
       <div class="ps-card ps-set">
         <div class="ps-si"><span class="ic">文</span><div><b>اللغة</b><small>العربية</small></div><span class="flag"></span></div>
         ${(!remoteEmp && emp.shiftStart && emp.shiftEnd) ? `<button class="ps-si" id="add-reminder-btn"><span class="ic">⏰</span><div><b>منبه الدوام</b><small>يُنبّهك جوالك قبل الدخول والخروج بـ ${REMIND_MIN} دقائق</small></div><span class="go">‹</span></button>` : ''}
-        <div class="ps-si"><span class="ic">📍</span><div><b>مكان التبصيم</b><small>${remoteEmp ? 'تبصيم عن بعد (تلقائي)' : emp.anywhere ? 'من أي مكان' : 'من داخل المطعم فقط'}</small></div></div>
+        ${emp.anywhere ? '' : `<div class="ps-si"><span class="ic">📍</span><div><b>مكان التبصيم</b><small>${remoteEmp ? 'تبصيم عن بعد (تلقائي)' : 'من داخل المطعم فقط'}</small></div></div>`}
         <div class="ps-si"><span class="ic">🗓️</span><div><b>الإجازة الأسبوعية</b><small>${offLabel(emp)}</small></div></div>
         <button class="ps-si" id="ps-reload"><span class="ic">🔄</span><div><b>تحديث الصفحة</b><small>إذا ما ظهر آخر تبصيم</small></div><span class="go">‹</span></button>
         <div class="ps-si"><span class="ic">ⓘ</span><div><b>إصدار التطبيق</b><small dir="ltr" style="text-align:right">${APP_VERSION}</small></div></div>
