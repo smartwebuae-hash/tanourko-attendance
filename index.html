@@ -361,7 +361,18 @@ function monthLabel(key){
   const [y,m] = key.split('-');
   return MONTH_NAMES_AR[parseInt(m,10)-1] + ' ' + y;
 }
+// يقبل أي كتابة للوقت (أرقام عربية، «01:00 ليلا»، 1:5) ويرجعها HH:MM — أو null إذا ما فيها وقت صحيح
+function normTime(v){
+  if(v === null || v === undefined) return null;
+  const t = String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫.]/g, ':');
+  const m = t.match(/(\d{1,2})\s*:\s*(\d{1,2})/);
+  if(!m) return null;
+  const h = +m[1], mi = +m[2];
+  if(h > 24 || mi > 59) return null;
+  return pad(h % 24) + ':' + pad(mi);
+}
 function hoursBetween(timeIn, timeOut){
+  timeIn = normTime(timeIn); timeOut = normTime(timeOut);
   if(!timeIn || !timeOut) return null;
   const [h1,m1] = timeIn.split(':').map(Number);
   const [h2,m2] = timeOut.split(':').map(Number);
@@ -423,7 +434,7 @@ function monthStats(emp, mKey){
   return { absent, off, workedOff, absentDates, noOut };
 }
 // ===== حساب التأخير والخروج المبكر =====
-function toMins(t){ if(!t || !/^\d{1,2}:\d{2}$/.test(t)) return null; const [h,m]=t.split(':').map(Number); return h*60+m; }
+function toMins(t){ t = normTime(t); if(!t) return null; const [h,m]=t.split(':').map(Number); return h*60+m; }
 function wrapDiff(d){ while(d > 720) d -= 1440; while(d < -720) d += 1440; return d; }
 function fmtMins(m){
   if(m < 60) return m + ' دقيقة';
@@ -524,8 +535,10 @@ async function saveAdminPunch(){
   const existing = state.records.find(r=>r.employee===ap.name && r.date===ap.date);
   const modeEl = document.getElementById('ap-mode');
   const mode = existing ? 'out' : ((modeEl && modeEl.value) || 'both');
-  const tin = ((document.getElementById('ap-in') || {}).value || '').trim();
-  const tout = ((document.getElementById('ap-out') || {}).value || '').trim();
+  const tinRaw = ((document.getElementById('ap-in') || {}).value || '').trim();
+  const toutRaw = ((document.getElementById('ap-out') || {}).value || '').trim();
+  const tin = tinRaw ? (normTime(tinRaw) || '') : '', tout = toutRaw ? (normTime(toutRaw) || '') : '';
+  if((tinRaw && !tin) || (toutRaw && !tout)){ alert('اكتب الوقت بهذا الشكل: 13:30 أو 01:00'); return; }
   const note = ((document.getElementById('ap-note') || {}).value || '').trim();
   if(mode === 'out' && !tout){ alert('اكتب وقت الخروج.'); return; }
   if(mode !== 'out' && !tin){ alert('اكتب وقت الدخول.'); return; }
@@ -1032,8 +1045,10 @@ async function addManualRecord(){
   const timeIn = prompt('وقت الدخول (HH:MM):', '08:00');
   if(timeIn === null) return;
   const timeOut = prompt('وقت الخروج (HH:MM) — اتركه فاضي لو لسا ما انصرف:', '') || null;
+  const nIn = normTime(timeIn), nOut = timeOut ? normTime(timeOut) : null;
+  if(!nIn || (timeOut && !nOut)){ alert('اكتب الوقت بهذا الشكل: 13:30 أو 01:00'); return; }
   await mutateRecords(records=>{
-    records.push({ id: uid(), employee: name.trim(), date, timeIn: timeIn.trim(), timeOut: timeOut ? timeOut.trim() : null, manual:true });
+    records.push({ id: uid(), employee: name.trim(), date, timeIn: nIn, timeOut: nOut, manual:true });
   });
   render();
 }
@@ -1043,10 +1058,12 @@ async function editRecordTime(recId, field){
   const label = field==='timeIn' ? 'وقت الدخول' : 'وقت الخروج';
   const val = prompt(`${label} الجديد (HH:MM) لـ ${current.employee} بتاريخ ${isoToDisplay(current.date)}:`, current[field] || '');
   if(val === null) return;
+  const nv = val.trim() ? normTime(val) : null;
+  if(val.trim() && !nv){ alert('اكتب الوقت بهذا الشكل: 13:30 أو 01:00'); return; }
   await mutateRecords(records=>{
     const rec = records.find(r=>r.id===recId);
     if(!rec) return false;
-    rec[field] = val.trim() || null;
+    rec[field] = nv;
   });
   render();
 }
@@ -1770,7 +1787,7 @@ function renderPersonal(app, emp){
     const present = mRecs.length, absent = ms.absent, off = ms.off;
     const tot = present + absent + off || 1;
     const c1 = present/tot*100, c2 = c1 + absent/tot*100;
-    let totalH = 0; mRecs.forEach(x => { const h = netHours(x); if(h !== null) totalH += h; });
+    let totalH = 0; mRecs.forEach(x => { const h = netHours(x); if(h !== null && !isNaN(h)) totalH += h; });
     body = `
       <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">لوحة القيادة</h2>
       <div class="ps-card">
@@ -1837,7 +1854,7 @@ function renderPersonal(app, emp){
       if(r){
         present++;
         const L = lateMins(r), E = earlyMins(r), h = netHours(r);
-        if(h !== null) totalH += h;
+        if(h !== null && !isNaN(h)) totalH += h;
         if(L > 0){ lateDays++; lateTot += L; }
         if(E > 0) earlyTot += E;
         if(r.timeIn && !r.timeOut && iso < today){ st = 'بدون خروج'; cls = 'noout'; }
