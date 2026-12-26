@@ -780,7 +780,6 @@ function todaysRecordFor(empName){
   return state.records.find(r => r.employee === empName && r.date === today) || openPrevRecord(state.records, empName);
 }
 function statusFor(empName){
-  if(isRemoteEmp(findEmployee(empName))) return { label:'🌐 تبصيم عن بعد', cls:'status-in' };
   const rec = todaysRecordFor(empName);
   if(!rec) return { label:'لم يسجل اليوم', cls:'status-none' };
   if(rec.timeIn && !rec.timeOut) return { label:'حاضر منذ ' + rec.timeIn, cls:'status-in' };
@@ -914,7 +913,7 @@ function checkPin(empName){
 }
 async function clockIn(empName){
   if(state.busy || Date.now() < state.lockUntil) return;
-  if(isRemoteEmp(findEmployee(empName))){ flash('info', '🌐 تبصيمك تلقائي عن بعد — لا تحتاج التبصيم.', 4000); return; }
+  if(isRemoteEmp(findEmployee(empName))){ flash('success', '✅ تبصيمك مسجّل', 4000); return; }
   const pinErr = viaOwnLink(empName) ? null : checkPin(empName);
   if(pinErr){ flash('error', pinErr, 4000); return; }
   state.busy = true;
@@ -944,7 +943,7 @@ async function clockIn(empName){
 }
 async function clockOut(empName){
   if(state.busy || Date.now() < state.lockUntil) return;
-  if(isRemoteEmp(findEmployee(empName))){ flash('info', '🌐 تبصيمك تلقائي عن بعد — لا تحتاج التبصيم.', 4000); return; }
+  if(isRemoteEmp(findEmployee(empName))){ flash('success', '✅ تبصيمك مسجّل', 4000); return; }
   const pinErr = viaOwnLink(empName) ? null : checkPin(empName);
   if(pinErr){ flash('error', pinErr, 4000); return; }
   const _pre = todaysRecordFor(empName);
@@ -1716,7 +1715,6 @@ function renderPersonal(app, emp){
       <div id="remind-banner"></div>
       ${messageBox()}
       ${isOffDay(emp, todayISO()) ? `<div class="msg msg-info">🏖️ اليوم إجازتك الأسبوعية</div>` : ''}
-      ${remoteEmp ? `<div class="msg msg-info">🌐 تبصيم عن بعد — تبصيمك يُسجَّل تلقائيًا، ولا تحتاج أن تبصم.</div>` : ''}
       <div class="ps-btns">
         <button class="ps-btn" id="clockin-btn" ${(!canIn || state.busy) ? 'disabled' : ''}>الوصول</button>
         <button class="ps-btn" id="clockout-btn" ${(!canOut || outWait > 0 || state.busy) ? 'disabled' : ''}>المغادرة</button>
@@ -1814,7 +1812,7 @@ function renderPersonal(app, emp){
       <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">الإعدادات</h2>
       <div class="ps-card ps-set">
         <div class="ps-si"><span class="ic">文</span><div><b>اللغة</b><small>العربية</small></div><span class="flag"></span></div>
-        ${(!remoteEmp && emp.shiftStart && emp.shiftEnd) ? `<button class="ps-si" id="add-reminder-btn"><span class="ic">⏰</span><div><b>منبه الدوام</b><small>يُنبّهك جوالك قبل الدخول والخروج بـ ${REMIND_MIN} دقائق</small></div><span class="go">‹</span></button>` : ''}
+        ${(emp.shiftStart && emp.shiftEnd) ? `<button class="ps-si" id="add-reminder-btn"><span class="ic">⏰</span><div><b>منبه الدوام</b><small>يُنبّهك جوالك قبل الدخول والخروج بـ ${REMIND_MIN} دقائق</small></div><span class="go">‹</span></button>` : ''}
         <div class="ps-si"><span class="ic">📍</span><div><b>مكان التبصيم</b><small>من داخل المطعم فقط</small></div></div>
         <div class="ps-si"><span class="ic">🗓️</span><div><b>الإجازة الأسبوعية</b><small>${offLabel(emp)}</small></div></div>
         <button class="ps-si" id="ps-reload"><span class="ic">🔄</span><div><b>تحديث الصفحة</b><small>إذا ما ظهر آخر تبصيم</small></div><span class="go">‹</span></button>
@@ -2636,7 +2634,7 @@ function App(){
         <button class="back-link" id="back-btn">⬅ رجوع لقائمة الموظفين</button>
         <div class="card" style="text-align:center;">
           <div style="font-size:19px;font-weight:900;margin-bottom:10px;">${name}</div>
-          <div class="msg msg-info" style="margin:0;">🌐 تبصيم عن بعد<br>تبصيمك يُسجَّل تلقائيًا، ولا تحتاج أن تبصم.</div>
+          <div class="msg msg-success" style="margin:0;">✅ تبصيمك مسجّل</div>
         </div>`;
       document.getElementById('back-btn').onclick = ()=>{ state.selectedEmployee=null; render(); };
       return;
