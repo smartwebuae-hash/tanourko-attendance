@@ -173,7 +173,25 @@
   .ps-si small{font-size:14px;color:#444;}
   .ps-si .go{font-size:22px;color:#c9531f;}
   .ps-si .flag{width:40px;height:28px;border-radius:5px;background:linear-gradient(90deg,#e1261c 0 25%,transparent 25%),linear-gradient(#00843d 0 33.3%,#fff 33.3% 66.6%,#111 66.6%);}
-  .ps-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(0,0,0,.06);}
+  .ps-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+  .ps-sum>div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;}
+  .ps-sum>div.wide{grid-column:span 2;}
+  .ps-sum b{font-size:20px;font-weight:900;color:#1f5c22;line-height:1.3;}
+  .ps-sum span{font-size:11.5px;font-weight:700;color:#77777c;}
+  .ps-sum .abs b{color:#d64545}.ps-sum .late b{color:#d97a00}
+  .ps-sheet{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+  .ps-sh,.ps-sr{display:grid;grid-template-columns:58px 1fr 1fr 1fr 1.35fr;align-items:center;text-align:center;gap:4px;padding:8px 10px;}
+  .ps-sh{background:#f7d9c6;font-size:13px;font-weight:900;padding:11px 10px;}
+  .ps-sr{border-bottom:1px solid #f1dccd;font-size:14px;font-weight:700;}
+  .ps-sr:last-child{border-bottom:0;}
+  .ps-sr .ps-vd{width:46px;padding:3px 0;border-radius:10px;}
+  .ps-sr .ps-vd b{font-size:15px}.ps-sr .ps-vd span{font-size:10px}
+  .ps-st{font-size:12px;font-weight:800;border-radius:14px;padding:4px 4px;line-height:1.3;}
+  .ps-st.ok{background:#e9f7ee;color:#1f7a3d}.ps-st.abs{background:#fdeaea;color:#c53030}.ps-st.late{background:#fff3e0;color:#b86e00}
+  .ps-st.noout{background:#fdeee5;color:#b8401a}.ps-st.off{background:#eef6ea;color:#4f8a3c}.ps-st.na{color:#9a9a9f}
+  .ps-print{display:block;width:100%;margin-top:16px;padding:14px;border-radius:14px;background:#fff;border:1.5px solid #f2c4a6;color:#b8401a;font-size:15px;font-weight:800;}
+  @media print{ .ps-nav,.ps-print,.ps-month button{display:none !important} body.ps-mode #app{padding:0 !important} .ps-sr{break-inside:avoid} }
+  .ps-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(0,0,0,.06);}
   .ps-nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#666;padding:4px 0;}
   .ps-nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .ps-nav i{width:8px;height:8px;border-radius:50%;}
@@ -1807,6 +1825,51 @@ function renderPersonal(app, emp){
       ${notifs.length ? `<h3 class="ps-h2">📣 تنبيهات من الإدارة</h3><div class="ps-card">${notifs.map(n => `<div class="ps-ntf"><small>${isoToDisplay(n.date)} ${n.time||''}</small><div>${n.message}</div></div>`).join('')}</div>` : ''}`;
   }
 
+  else if(tab === 'sheet'){
+    const mKey = state.currentMonth, [y,m] = mKey.split('-').map(Number);
+    const days = new Date(y, m, 0).getDate(), today = todayISO(), start = empStartDate(emp);
+    let present = 0, absent = 0, off = 0, lateDays = 0, lateTot = 0, earlyTot = 0, totalH = 0, rows = '';
+    for(let d = 1; d <= days; d++){
+      const iso = `${y}-${pad(m)}-${pad(d)}`;
+      if(iso > today) break;
+      const r = state.records.find(x => x.employee === name && x.date === iso);
+      let st = '', cls = '';
+      if(r){
+        present++;
+        const L = lateMins(r), E = earlyMins(r), h = netHours(r);
+        if(h !== null) totalH += h;
+        if(L > 0){ lateDays++; lateTot += L; }
+        if(E > 0) earlyTot += E;
+        if(r.timeIn && !r.timeOut && iso < today){ st = 'بدون خروج'; cls = 'noout'; }
+        else if(L > 0){ st = 'متأخر ' + fmtMins(L); cls = 'late'; }
+        else if(E > 0){ st = 'خروج مبكر ' + fmtMins(E); cls = 'late'; }
+        else if(isOffDay(emp, iso)){ st = 'حضور يوم إجازة'; cls = 'ok'; }
+        else { st = 'حاضر'; cls = 'ok'; }
+      } else if(!start || iso < start || notStartedYet(emp, iso)){ st = '—'; cls = 'na'; }
+      else if(isOffDay(emp, iso)){ off++; st = 'إجازة'; cls = 'off'; }
+      else if(iso === today){ st = 'اليوم'; cls = 'na'; }
+      else { absent++; st = 'غياب'; cls = 'abs'; }
+      const wm = (r && (r.timeOut || iso === today)) ? psWorkedMins(r) : null;
+      rows = `<div class="ps-sr"><div class="ps-vd"><b>${d}</b><span>${PS_DAYS_SHORT[weekdayOf(iso)]}</span></div><div>${r && r.timeIn ? r.timeIn : '--:--'}</div><div>${r && r.timeOut ? r.timeOut : '--:--'}</div><div>${wm !== null ? psHM(wm) : '--:--'}</div><div class="ps-st ${cls}">${st}</div></div>` + rows;
+    }
+    body = `
+      <h2 class="ps-title">كشفي الشهري</h2>
+      <div class="ps-month"><button id="p-prev-month-btn">‹</button><span>${MONTH_NAMES_AR[m-1]}، ${y}</span><button id="p-next-month-btn">›</button></div>
+      <div class="ps-sum">
+        <div><b>${present}</b><span>أيام الحضور</span></div>
+        <div class="abs"><b>${absent}</b><span>أيام الغياب</span></div>
+        <div><b>${off}</b><span>الإجازات</span></div>
+        <div class="late"><b>${lateDays}</b><span>أيام التأخير</span></div>
+        <div class="wide"><b>${totalH.toFixed(1)}</b><span>مجموع ساعات العمل</span></div>
+        <div class="wide late"><b>${lateTot ? fmtMins(lateTot) : '0'}</b><span>مجموع التأخير</span></div>
+      </div>
+      <div class="ps-sheet">
+        <div class="ps-sh"><span>اليوم</span><span>دخول</span><span>خروج</span><span>الساعات</span><span>الحالة</span></div>
+        ${rows || `<div class="ps-empty" style="color:#8a8a8f">لا توجد أيام في هذا الشهر بعد</div>`}
+      </div>
+      <button class="ps-print" id="ps-print-btn">🖨️ طباعة / حفظ PDF</button>`;
+  }
+
   else if(tab === 'set'){
     body = `
       <div class="ps-mini"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><span>تنوركو</span></div><h2 class="ps-title">الإعدادات</h2>
@@ -1824,6 +1887,7 @@ function renderPersonal(app, emp){
     <nav class="ps-nav">
       <button data-ptab="set" class="${tab==='set'?'on':''}" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 2.2 3-.4.6 2.9 2.7 1.4-1.1 2.8 1.1 2.8-2.7 1.4-.6 2.9-3-.4-2 2.2-2-2.2-3 .4-.6-2.9-2.7-1.4L4.8 12 3.7 9.2l2.7-1.4.6-2.9 3 .4z"/></svg><i></i></button>
       <button data-ptab="viol" class="${tab==='viol'?'on':''}" aria-label="مخالفاتي"><svg viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.01"/></svg><i></i></button>
+      <button data-ptab="sheet" class="${tab==='sheet'?'on':''}" aria-label="كشفي الشهري"><svg viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><i></i></button>
       <button data-ptab="dash" class="${tab==='dash'?'on':''}" aria-label="لوحة القيادة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17"/></svg><i></i></button>
       <button data-ptab="home" class="${tab==='home'?'on':''}" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 16v-4M12 16V8M15.5 16v-6"/></svg><i></i></button>
     </nav>`;
@@ -1839,6 +1903,7 @@ function renderPersonal(app, emp){
   const pp = document.getElementById('p-prev-month-btn'); if(pp) pp.onclick = () => shiftMonth(-1);
   const pn = document.getElementById('p-next-month-btn'); if(pn) pn.onclick = () => shiftMonth(1);
   const rb = document.getElementById('add-reminder-btn'); if(rb) rb.onclick = downloadReminders;
+  const pb = document.getElementById('ps-print-btn'); if(pb) pb.onclick = () => window.print();
   const rl = document.getElementById('ps-reload'); if(rl) rl.onclick = () => location.reload();
   if(tab === 'home') startReminderWatch();
   if(!psClockTimer) psClockTimer = setInterval(() => {
