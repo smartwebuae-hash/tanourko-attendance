@@ -197,6 +197,94 @@
   .ps-nav i{width:8px;height:8px;border-radius:50%;}
   .ps-nav button.on{color:#c9531f;}
   .ps-nav button.on i{background:#c9531f;}
+
+  /* ===== لوحة الإدارة الجديدة ===== */
+  body.adm-mode{background:#f6f1ec;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;}
+  body.adm-mode #app{max-width:none;padding:0;}
+  .adm-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:linear-gradient(150deg,#e8692f,#b8401a);color:#fff;box-shadow:0 4px 18px rgba(184,64,26,.25);}
+  .adm-brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .adm-brand img{width:44px;height:44px;border-radius:12px;border:2px solid #fff;object-fit:cover;background:#fff;}
+  .adm-brand b{display:block;font-size:17px;font-weight:900;line-height:1.2;}
+  .adm-brand small{display:block;font-size:12px;opacity:.9;font-weight:600;}
+  .adm-top-act{display:flex;gap:8px;}
+  .adm-ic{background:rgba(255,255,255,.16);color:#fff;padding:9px 12px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.25);}
+  .adm-body{display:grid;grid-template-columns:230px 1fr;gap:20px;max-width:1240px;margin:0 auto;padding:20px 18px 70px;}
+  .adm-nav{position:sticky;top:86px;align-self:start;display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 20px rgba(120,60,20,.07);}
+  .adm-nav .tab{flex:none;display:flex;align-items:center;gap:10px;text-align:right;padding:11px 12px;border-radius:12px;background:none;border:0;color:#5a4334;font-size:14px;font-weight:700;}
+  .adm-nav .tab i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#fbefe5;font-size:15px;flex:none;}
+  .adm-nav .tab:hover{background:#fdf3ea;}
+  .adm-nav .tab.active{background:linear-gradient(150deg,#e8692f,#c9531f);color:#fff;box-shadow:0 6px 14px rgba(201,83,31,.3);}
+  .adm-nav .tab.active i{background:rgba(255,255,255,.2);}
+  .adm-main{min-width:0;}
+  .adm-h{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#3a2414;margin:2px 0 16px;}
+  .adm-h i{font-style:normal;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 12px rgba(120,60,20,.08);}
+  body.adm-mode .card{border:0;border-radius:18px;box-shadow:0 4px 20px rgba(120,60,20,.07);padding:18px;}
+  body.adm-mode .card.warn{background:#fff7ed;border:1px solid #f6c89f;}
+  body.adm-mode .table-wrap{background:#fff;border-radius:14px;border-color:#f0dfd0;}
+  body.adm-mode thead th{background:#3a2414;border-color:#3a2414;padding:10px 6px;}
+  body.adm-mode tbody td{border-color:#f0e3d7;padding:9px 6px;}
+  body.adm-mode .month-nav button{border-radius:50%;width:40px;height:40px;padding:0 !important;}
+  body.adm-mode .actions-bar button{border-radius:12px;padding:12px;}
+  body.adm-mode button.big{border-radius:12px;}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .btn-ghost.sm,.btn-primary.sm{padding:8px 12px;font-size:12.5px;border-radius:10px;}
+  .btn-ghost.danger{color:var(--danger);}
+  .hint{color:var(--muted);font-size:12.5px;line-height:1.7;margin:6px 0 10px;}
+  .ta{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;direction:ltr;text-align:left;font-size:12px;font-family:inherit;}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px;}
+  .kpi{background:#fff;border-radius:18px;padding:16px 10px;text-align:center;box-shadow:0 4px 20px rgba(120,60,20,.07);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;color:#5a4334;border-top:4px solid #eee;}
+  .kpi i{font-style:normal;font-size:20px;}
+  .kpi b{font-size:30px;font-weight:900;line-height:1.2;color:#3a2414;}
+  .kpi span{font-size:12.5px;}
+  .kpi.k-in{border-color:#2e9e52}.kpi.k-in b{color:#1f7a3d}
+  .kpi.k-out{border-color:#6aa9d8}.kpi.k-abs{border-color:#d64545}.kpi.k-abs b{color:#c53030}
+  .kpi.k-late{border-color:#e39a1f}.kpi.k-late b{color:#b86e00}.kpi.k-off{border-color:#9b8cd6}.kpi.k-all{border-color:#e8692f}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+  .quick button{padding:13px 8px;border-radius:14px;font-size:14px;}
+  .quick .btn-ghost{background:#fff;border:1px solid #f0dfd0;}
+  .emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
+  .emp-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fbf7f3;border-right:4px solid #ccc;}
+  .emp-chip.in{border-color:#2e9e52;background:#f0faf3}.emp-chip.out{border-color:#6aa9d8}.emp-chip.abs{border-color:#d64545;background:#fdf3f3}.emp-chip.off{border-color:#9b8cd6}.emp-chip.wait{border-color:#e0cbb8}
+  .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(150deg,#e8692f,#b8401a);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none;}
+  .emp-chip .nm{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .emp-chip .nm b{font-size:14.5px;}
+  .emp-chip .nm small{font-size:12px;color:#7a6455;font-weight:600;}
+  .emp-chip em{font-style:normal;font-size:11.5px;color:#b86e00;font-weight:800;}
+  .emp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start;}
+  .emp-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 20px rgba(120,60,20,.07);border:2px solid transparent;}
+  .emp-card.editing{border-color:#e8692f;grid-column:1/-1;}
+  .ec-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .ec-top .av{width:48px;height:48px;font-size:20px;}
+  .ec-nm{display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
+  .ec-nm b{font-size:18px;font-weight:900;}
+  .ec-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .ec-info div{background:#fbf7f3;border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;}
+  .ec-info span{font-size:11.5px;color:#8a6a55;font-weight:700;}
+  .ec-info b{font-size:13.5px;}
+  .ec-btns{display:flex;flex-wrap:wrap;gap:6px;}
+  .ec-panel{margin-top:14px;padding-top:14px;border-top:1.5px dashed #f0d4bd;}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px;margin-top:10px;}
+  .fgrid label{font-size:12.5px;font-weight:700;color:#7a6455;}
+  .fgrid input,.fgrid select{margin-top:4px;}
+  .chk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;margin:0 0 12px;}
+  .chk input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin:0;}
+  .dur{font-weight:800;color:var(--accent-dark);margin:0 0 12px;font-size:13.5px;}
+  .form-card{border:2px solid #e8692f !important;}
+  .pl{cursor:pointer;}
+  @media (max-width:1000px){ .kpis{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:860px){
+    .adm-body{grid-template-columns:1fr;padding:12px 12px 60px;gap:12px;}
+    .adm-nav{position:sticky;top:68px;z-index:20;flex-direction:row;overflow-x:auto;border-radius:14px;padding:6px;scrollbar-width:none;}
+    .adm-nav::-webkit-scrollbar{display:none;}
+    .adm-nav .tab{white-space:nowrap;padding:8px 10px;font-size:13px;}
+    .adm-nav .tab i{width:24px;height:24px;font-size:13px;}
+    .adm-h{font-size:19px;}
+    .quick{grid-template-columns:1fr 1fr;}
+    .emp-cards{grid-template-columns:1fr;}
+    .adm-brand b{font-size:15px;}
+  }
+  @media (max-width:480px){ .kpis{grid-template-columns:repeat(2,1fr);} .kpi b{font-size:26px;} .ec-info{grid-template-columns:1fr 1fr;} }
+  @media print{ body.adm-mode .adm-body{display:block;padding:0;} body.adm-mode{background:#fff;} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -239,7 +327,7 @@ const LOGO_URL = 'logo.png';
 const EMPLOYEES_KEY = 'attendance_employees';
 const RECORDS_KEY = 'attendance_records';
 const ADMIN_PASS_KEY = 'attendance_admin_pass';
-const APP_VERSION = 'v14';
+const APP_VERSION = 'v15';
 const APP_MODE = 'admin'; // 'staff' = صفحة الموظفين (روابط خاصة فقط) | 'admin' = ملف الإدارة
 const MIN_STAY_MIN = 60; // زر الخروج يظهر بعد ساعة من تسجيل الدخول
 const REMIND_MIN = 5;
@@ -390,14 +478,21 @@ function normalizeEmployee(e){
            token: e.token || '',
            remote: (e.remote === true || e.remote === 'true'), remoteFrom: e.remoteFrom || '',
            anywhere: (e.anywhere === true || e.anywhere === 'true'),
+           breakHours: (e.breakHours === 0 || e.breakHours) ? String(e.breakHours) : '',
            remoteSkip: Array.isArray(e.remoteSkip) ? e.remoteSkip : [] };
 }
 // ===== ساعات العمل الصافية (بعد خصم الراحة) + الإجازة الأسبوعية =====
 function restNote(){ return state.restHours > 0 ? ` — بعد خصم ${state.restHours} ساعة راحة يوميًا` : ''; }
+// البريك: لكل موظف بريك خاص (إن وُجد)، وإلا ساعات الراحة العامة
+function restFor(name){
+  const e = findEmployee(name);
+  if(e && e.breakHours !== undefined && e.breakHours !== '' && !isNaN(parseFloat(e.breakHours))) return parseFloat(e.breakHours);
+  return state.restHours || 0;
+}
 function netHours(rec){
   const g = hoursBetween(rec.timeIn, rec.timeOut);
   if(g === null) return null;
-  return Math.max(0, parseFloat(g) - (state.restHours || 0));
+  return Math.max(0, parseFloat(g) - restFor(rec.employee));
 }
 function fmtH(h){ return (h === null || h === undefined) ? '-' : h.toFixed(1); }
 function weekdayOf(iso){ const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d).getDay(); }
@@ -619,7 +714,8 @@ function shiftHours(emp){
 }
 function shiftLabel(emp){
   const h = shiftHours(emp);
-  return (emp.shiftStart && emp.shiftEnd) ? `${emp.shiftStart} ← ${emp.shiftEnd}${h !== null ? ` (${+h.toFixed(1)} ساعة)` : ''}` : 'بدون دوام محدد';
+  const b = (emp.breakHours !== undefined && emp.breakHours !== '') ? +emp.breakHours : 0;
+  return (emp.shiftStart && emp.shiftEnd) ? `${emp.shiftStart} ← ${emp.shiftEnd}${h !== null ? ` (${+h.toFixed(1)} ساعة${b ? ` • بريك ${b} س` : ''})` : ''}` : 'بدون دوام محدد';
 }
 function findEmployee(name){ return state.employees.find(e=>e.name===name) || null; }
 
@@ -637,8 +733,8 @@ function header(subText){
 let state = {
   loading:true, employees:[], records:[], notifications:[], view:'staff',
   selectedEmployee:null, message:null, busy:false,
-  adminLoggedIn:false, adminPass:'', adminError:null, adminTab:'daily', currentDay: todayISO(), personalToken:'', linkFor:null, linksOnly:false, showAllLinks:false, adminPunch:null, healthReport:null, lockUntil:0, restHours:0, startDate:'', toolsMsg:null, resetConfirm:null, editingShift:null,
-  newEmployeeName:'', newEmployeePin:'', currentMonth: monthKey(todayISO()),
+  adminLoggedIn:false, adminPass:'', adminError:null, adminTab:'home', currentDay: todayISO(), personalToken:'', linkFor:null, linksOnly:false, showAllLinks:false, adminPunch:null, healthReport:null, lockUntil:0, restHours:0, startDate:'', toolsMsg:null, resetConfirm:null, editingShift:null,
+  newEmployeeName:'', newEmployeePin:'', showAddEmp:false, currentMonth: monthKey(todayISO()),
   empLoginName:'', empLoginPin:'', empLoginError:null, loggedEmployee:null,
   notifTargetEmployee:'', notifMessage:'',
   restaurantLoc:null, mapOpen:false, clockPin:'',
@@ -1018,15 +1114,18 @@ async function addEmployee(){
   const dayOff = (document.getElementById('new-emp-off')||{}).value || '';
   const remote = !!(document.getElementById('new-emp-remote')||{}).checked;
   const anywhere = !!(document.getElementById('new-emp-anywhere')||{}).checked;
-  if(!name) return;
+  const breakHours = ((document.getElementById('new-emp-break')||{}).value || '').trim();
+  if(!name){ alert('اكتب اسم الموظف.'); return; }
   if(remote && (!shiftStart || !shiftEnd)){ alert('الموظف عن بعد لازم تحدد له وقت الدخول ووقت الخروج.'); return; }
   if(state.employees.some(e=>e.name===name)){ alert('هذا الموظف مضاف أصلاً.'); return; }
-  state.employees.push({ name, pin, shiftStart, shiftEnd, dayOff, added: todayISO(), remote, remoteFrom: remote ? todayISO() : '', remoteSkip: [], anywhere });
+  state.employees.push({ name, pin, shiftStart, shiftEnd, dayOff, added: todayISO(), remote, remoteFrom: remote ? todayISO() : '', remoteSkip: [], anywhere, breakHours: breakHours === '' ? '' : String(parseFloat(breakHours) || 0) });
   const ok = await saveEmployees();
   if(!ok){ state.employees.pop(); alert('⚠️ لم يتم الحفظ! تأكد من الإنترنت.'); render(); return; }
   state.newEmployeeName = '';
   state.newEmployeePin = '';
   if(remote) await syncRemoteRecords();
+  state.showAddEmp = false;
+  flash('success', '✅ تمت إضافة ' + name, 2500);
   render();
 }
 async function removeEmployee(name){
@@ -1287,19 +1386,42 @@ async function saveEmployeeShift(name){
   const ge = document.getElementById('edit-grace-early').value.trim();
   const rm = document.getElementById('edit-shift-remote').checked;
   const aw = document.getElementById('edit-shift-anywhere').checked;
+  const _bk = document.getElementById('edit-break'), _pn = document.getElementById('edit-pin'), _nm = document.getElementById('edit-name');
+  const bk = _bk ? _bk.value.trim() : (emp.breakHours || '');
+  if(bk !== '' && (isNaN(parseFloat(bk)) || parseFloat(bk) < 0 || parseFloat(bk) > 8)){ alert('البريك لازم يكون بين 0 و 8 ساعات.'); return; }
+  const newName = _nm ? _nm.value.trim() : name;
+  if(!newName){ alert('اكتب اسم الموظف.'); return; }
+  if(newName !== name && state.employees.some(e=>e.name===newName)){ alert('فيه موظف ثاني بنفس الاسم.'); return; }
   if(rm && (!st || !en)){ alert('الموظف عن بعد لازم تحدد له وقت الدخول ووقت الخروج.'); return; }
   if((st && !en) || (!st && en)){ alert('اكتب وقت الدخول ووقت الخروج معًا، أو اتركهما فاضيين.'); return; }
-  const old = { s: emp.shiftStart, e: emp.shiftEnd, o: emp.dayOff, gl: emp.graceLate, ge: emp.graceEarly, rm: emp.remote, rf: emp.remoteFrom, aw: emp.anywhere };
+  const old = { s: emp.shiftStart, e: emp.shiftEnd, o: emp.dayOff, gl: emp.graceLate, ge: emp.graceEarly, rm: emp.remote, rf: emp.remoteFrom, aw: emp.anywhere, bk: emp.breakHours, pn: emp.pin };
+  emp.breakHours = bk === '' ? '' : String(parseFloat(bk));
+  if(_pn) emp.pin = _pn.value.trim();
   emp.shiftStart = st; emp.shiftEnd = en; emp.dayOff = off;
   emp.graceLate = gl === '' ? '' : String(Math.max(0, parseInt(gl,10) || 0));
   emp.graceEarly = ge === '' ? '' : String(Math.max(0, parseInt(ge,10) || 0));
   emp.remote = rm; if(rm && !emp.remoteFrom) emp.remoteFrom = todayISO(); if(!rm) emp.remoteFrom = '';
   emp.anywhere = aw;
   const ok = await saveEmployees();
-  if(!ok){ emp.shiftStart = old.s; emp.shiftEnd = old.e; emp.dayOff = old.o; emp.graceLate = old.gl; emp.graceEarly = old.ge; emp.remote = old.rm; emp.remoteFrom = old.rf; emp.anywhere = old.aw; alert('⚠️ لم يتم الحفظ! تأكد من الإنترنت.'); return; }
+  if(!ok){ emp.shiftStart = old.s; emp.shiftEnd = old.e; emp.dayOff = old.o; emp.graceLate = old.gl; emp.graceEarly = old.ge; emp.remote = old.rm; emp.remoteFrom = old.rf; emp.anywhere = old.aw; emp.breakHours = old.bk; emp.pin = old.pn; alert('⚠️ لم يتم الحفظ! تأكد من الإنترنت.'); return; }
+  if(newName !== name){ const okR = await renameEmployee(name, newName); if(!okR){ render(); return; } }
   state.editingShift = null;
+  flash('success', '✅ تم حفظ بيانات ' + newName, 2500);
   if(emp.remote) await syncRemoteRecords();
   render();
+}
+// تغيير اسم الموظف: يغيّر الاسم في الموظفين والتبصيمات والتنبيهات (رابطه الخاص لا يتغير)
+async function renameEmployee(oldName, newName){
+  if(!confirm(`تغيير اسم «${oldName}» إلى «${newName}»؟\nكل تبصيماته وتنبيهاته السابقة تنتقل للاسم الجديد، ورابطه الخاص يبقى نفسه.`)) return false;
+  const emp = findEmployee(oldName); if(!emp) return false;
+  emp.name = newName;
+  const ok = await settingsSet(EMPLOYEES_KEY, state.employees);
+  if(!ok){ emp.name = oldName; alert('⚠️ لم يتم الحفظ! تأكد من الإنترنت.'); return false; }
+  await mutateRecords(records=>{ records.forEach(r=>{ if(r.employee === oldName) r.employee = newName; }); });
+  let ch = false; state.notifications.forEach(n=>{ if(n.employee === oldName){ n.employee = newName; ch = true; } });
+  if(ch) await settingsSet(NOTIFICATIONS_KEY, state.notifications);
+  if(state.personName === oldName) state.personName = newName;
+  return true;
 }
 async function saveRestHours(){
   const v = parseFloat(document.getElementById('rest-hours-input').value);
@@ -1709,6 +1831,7 @@ function psWorkedMins(rec){
   return diff < 0 ? null : diff;
 }
 function psShiftMins(emp){ const h = shiftHours(emp); return h === null ? null : h*60; }
+function psDueMins(emp){ const m = psShiftMins(emp); return m === null ? null : Math.max(0, m - restFor(emp.name)*60); }
 function psExpectedOut(emp, rec){
   const sm = psShiftMins(emp);
   if(rec && rec.timeIn && sm !== null) return addMinsStr(rec.timeIn, Math.round(sm));
@@ -1736,7 +1859,7 @@ function renderPersonal(app, emp){
   const canIn = !remoteEmp && !rec;
   const canOut = !remoteEmp && rec && rec.timeIn && !rec.timeOut;
   const outWait = canOut ? minStayLeft(rec) : 0;
-  const shiftTxt = (emp.shiftStart && emp.shiftEnd) ? `دوامك (${emp.shiftStart} - ${emp.shiftEnd}${shiftHours(emp)!==null ? ' • ' + psHM(psShiftMins(emp)) + ' ساعة' : ''})` : '';
+  const shiftTxt = (emp.shiftStart && emp.shiftEnd) ? `دوامك (${emp.shiftStart} - ${emp.shiftEnd}${shiftHours(emp)!==null ? ' • ' + psHM(psDueMins(emp)) + ' ساعة' + (restFor(emp.name) ? ' بعد بريك ' + restFor(emp.name) + ' س' : '') : ''})` : '';
   let body = '';
 
   if(tab === 'home'){
@@ -1775,7 +1898,7 @@ function renderPersonal(app, emp){
       <h3 class="ps-h">ملخص</h3>
       <div class="ps-grid">
         <div><span>وقت العمل</span><b id="ps-worked">${psHM(worked)}</b></div>
-        <div><span>الساعات المستحقة</span><b>${psHM(psShiftMins(emp))}</b></div>
+        <div><span>الساعات المستحقة</span><b>${psHM(psDueMins(emp))}</b></div>
       </div>
       <div class="ps-grid">
         <div><span>ساعات هذا الشهر</span><b>${psHM(curMonthMins)}</b></div>
@@ -1822,7 +1945,7 @@ function renderPersonal(app, emp){
         ${isOffDay(emp, sel) ? `<div class="ps-note" style="margin:0 0 6px">🏖️ يوم إجازتك الأسبوعية</div>` : ''}
         <div class="ps-grid in-card"><div><span>تم تسجيل الدخول</span><b>${r && r.timeIn ? r.timeIn : '--:--'}</b></div><div><span>تم تسجيل الخروج</span><b>${r && r.timeOut ? r.timeOut : '--:--'}</b></div></div>
         <hr class="ps-hr">
-        <div class="ps-grid in-card"><div><span>وقت العمل</span><b>${psHM(worked)}</b></div><div><span>الساعات المستحقة</span><b>${psHM(psShiftMins(emp))}</b></div></div>
+        <div class="ps-grid in-card"><div><span>وقت العمل</span><b>${psHM(worked)}</b></div><div><span>الساعات المستحقة</span><b>${psHM(psDueMins(emp))}</b></div></div>
       </div>
       <h3 class="ps-h2">مؤشرات الأداء الشهرية (الأيام) — ${monthLabel(mKey)}</h3>
       <div class="ps-card ps-kpi">
@@ -1981,6 +2104,7 @@ function App(){
   }
 
   document.body.classList.toggle('ps-mode', state.view === 'personal');
+  document.body.classList.toggle('adm-mode', state.view === 'admin' && state.adminLoggedIn);
   if(state.view === 'personal'){
     const emp = state.employees.find(e => e.token && e.token === state.personalToken);
     if(!emp){ state.view = 'personal-invalid'; App(); return; }
@@ -2024,34 +2148,96 @@ function App(){
     });
     state.employees.forEach(emp=>{ if(!totalsByEmployee[emp.name]) totalsByEmployee[emp.name] = { days:0, hours:0, late:0, early:0, lateDays:0, earlyDays:0 }; });
 
+    const NAV = [
+      ['home','🏠','الرئيسية'],['daily','📅','الحضور اليومي'],['report','📋','الكشف الشهري'],['person','👤','تقرير موظف'],
+      ['employees','👥','الموظفين'],['schedule','🗓️','الدوام والإجازات'],['notify','📣','التنبيهات'],['location','⚙️','الإعدادات والحماية'],['tools','🧰','أدوات ونسخ احتياطي']];
+    const navTitle = (NAV.find(n=>n[0]===state.adminTab)||NAV[0]);
+    const nowD = uaeNow();
     app.innerHTML = `
-      ${header('كشف الحضور الشهري')}
-      <div style="text-align:left;margin-bottom:8px;"><button class="logout" id="admin-logout-btn">خروج من الإدارة</button></div>
-      ${messageBox()}
-      ${!state.restaurantLoc ? `<div class="msg msg-error no-print">⚠️ لم يتم تحديد موقع المطعم بعد — التبصيم متوقف. افتح تبويب 📍 الحماية من داخل المطعم.</div>` : ''}
-      <div class="tabs no-print">
-        <div class="tab ${state.adminTab==='daily'?'active':''}" data-tab="daily">📅 اليومي</div>
-        <div class="tab ${state.adminTab==='report'?'active':''}" data-tab="report">📋 الشهري</div>
-        <div class="tab ${state.adminTab==='person'?'active':''}" data-tab="person">👤 تقرير كل موظف</div>
-        <div class="tab ${state.adminTab==='schedule'?'active':''}" data-tab="schedule">🗓️ الدوام والإجازات</div>
-        <div class="tab ${state.adminTab==='employees'?'active':''}" data-tab="employees">👥 الموظفين</div>
-        <div class="tab ${state.adminTab==='notify'?'active':''}" data-tab="notify">📣 التنبيهات</div>
-        <div class="tab ${state.adminTab==='location'?'active':''}" data-tab="location">📍 الحماية</div>
-        <div class="tab ${state.adminTab==='tools'?'active':''}" data-tab="tools">🧰 أدوات</div>
+      <div class="adm">
+        <header class="adm-top no-print">
+          <div class="adm-brand"><img src="${LOGO_URL}" alt="" onerror="this.style.display='none'"><div><b>إدارة تبصيم تنوركو</b><small>${dayNameOf(todayISO())} ${isoToDisplay(todayISO())} • <span id="adm-clock">${pad(nowD.getHours())}:${pad(nowD.getMinutes())}</span></small></div></div>
+          <div class="adm-top-act">
+            <button class="adm-ic" id="adm-refresh" title="تحديث">🔄</button>
+            <button class="adm-ic" id="admin-logout-btn" title="خروج">⎋ خروج</button>
+          </div>
+        </header>
+        <div class="adm-body">
+          <nav class="adm-nav no-print">${NAV.map(n=>`<button class="tab ${state.adminTab===n[0]?'active':''}" data-tab="${n[0]}"><i>${n[1]}</i><span>${n[2]}</span></button>`).join('')}</nav>
+          <main class="adm-main">
+            <h2 class="adm-h no-print"><i>${navTitle[1]}</i>${navTitle[2]}</h2>
+            ${messageBox()}
+            ${!state.restaurantLoc ? `<div class="msg msg-error no-print">⚠️ لم يتم تحديد موقع المطعم بعد — التبصيم متوقف. افتح ⚙️ الإعدادات والحماية من داخل المطعم.</div>` : ''}
+            <div id="admin-content"></div>
+          </main>
+        </div>
       </div>
-      <div id="admin-content"></div>
     `;
-    document.getElementById('admin-logout-btn').onclick = ()=>{ state.adminLoggedIn=false; state.view=(APP_MODE==='admin'?'admin':'staff'); render(); };
-    app.querySelectorAll('.tab').forEach(tb=>{ tb.onclick = ()=>{ state.adminTab = tb.dataset.tab; state.toolsMsg = null; state.resetConfirm = null; state.healthReport = null; render(); }; });
+    document.getElementById('admin-logout-btn').onclick = ()=>{ if(!confirm('خروج من لوحة الإدارة؟')) return; state.adminLoggedIn=false; state.view=(APP_MODE==='admin'?'admin':'staff'); render(); };
+    document.getElementById('adm-refresh').onclick = async ()=>{ const b=document.getElementById('adm-refresh'); b.disabled=true; await syncRemoteRecords(); const re=await settingsGetStrict(EMPLOYEES_KEY); if(re.ok&&Array.isArray(re.value)) state.employees=re.value.map(normalizeEmployee); const n=await settingsGet(NOTIFICATIONS_KEY); if(Array.isArray(n)) state.notifications=n; flash('success','✅ تم تحديث البيانات',1800); };
+    app.querySelectorAll('.adm-nav .tab').forEach(tb=>{ tb.onclick = ()=>{ state.adminTab = tb.dataset.tab; state.toolsMsg = null; state.resetConfirm = null; state.healthReport = null; state.editingShift = null; render(); window.scrollTo(0,0); }; });
+    clearInterval(window._admClock); window._admClock = setInterval(()=>{ const c=document.getElementById('adm-clock'); if(!c){ clearInterval(window._admClock); return; } const d=uaeNow(); c.textContent = pad(d.getHours())+':'+pad(d.getMinutes()); }, 15000);
 
     const content = document.getElementById('admin-content');
     content.addEventListener('click', ev=>{
+      const go = ev.target.closest('[data-go]');
+      if(go){ state.adminTab = go.dataset.go; if(go.dataset.add) state.showAddEmp = true; render(); window.scrollTo(0,0); return; }
       const el = ev.target.closest('[data-person]'); if(!el) return;
       state.personName = el.dataset.person; state.personPeriod = el.dataset.pp || 'month'; state.personDate = el.dataset.pd || todayISO();
       state.adminTab = 'person'; render(); window.scrollTo(0, 0);
     });
     if(state.adminTab !== 'person' && /^#emp=/.test(location.hash)){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
-    if(state.adminTab === 'daily'){
+    if(state.adminTab === 'home'){
+      const iso = todayISO();
+      const rows = dailyRows(iso);
+      const nowM = toMins(nowTimeStr());
+      const inNow=[], out=[], abs=[], off=[], late=[], wait=[];
+      rows.forEach(x=>{
+        const r = x.rec;
+        if(r && r.timeIn && !r.timeOut) inNow.push(x); else if(r && r.timeOut) out.push(x);
+        else if(x.status==='off') off.push(x); else if(x.status==='absent') abs.push(x); else wait.push(x);
+        if(r && lateMins(r) > 0) late.push(x);
+      });
+      const openPrev = state.records.filter(r=> r.date < iso && r.timeIn && !r.timeOut && r.date >= isoAdd(iso,-7));
+      const stat = (cls, ic, n, t, go)=>`<button class="kpi ${cls}" ${go?`data-go="${go}"`:''}><i>${ic}</i><b>${n}</b><span>${t}</span></button>`;
+      const chip = x=>{ const r=x.rec, e=findEmployee(x.name);
+        let st, cls;
+        if(r && r.timeIn && !r.timeOut){ st = 'داخل منذ ' + r.timeIn; cls='in'; }
+        else if(r && r.timeOut){ st = `خرج ${r.timeOut} • ${fmtH(netHours(r))} س`; cls='out'; }
+        else if(x.status==='off'){ st = 'إجازة اليوم'; cls='off'; }
+        else if(x.status==='absent'){ st = e && e.shiftStart ? `لم يبصم (دوامه ${e.shiftStart})` : 'لم يبصم'; cls='abs'; }
+        else { st = e && e.shiftStart ? `دوامه يبدأ ${e.shiftStart}` : '—'; cls='wait'; }
+        const lt = r && lateMins(r) > 0 ? `<em class="lt">تأخير ${fmtMins(lateMins(r))}</em>` : '';
+        const can = e && !isRemoteEmp(e) && !(r && r.timeIn && r.timeOut);
+        return `<div class="emp-chip ${cls}"><div class="av">${escHtml(x.name.trim().charAt(0))}</div>
+          <div class="nm"><b class="pl" data-person="${escHtml(x.name)}" data-pp="day" data-pd="${iso}">${escHtml(x.name)}</b><small>${st}</small>${lt}</div>
+          ${can ? `<button class="btn-ghost sm" data-hpunch="${escHtml(x.name)}">🛡️ ${r ? 'خروج' : 'تبصيم'}</button>` : ''}</div>`; };
+      content.innerHTML = `
+        <div class="kpis">
+          ${stat('k-in','🟢',inNow.length,'داخل الآن','daily')}
+          ${stat('k-out','✅',out.length,'أنهوا دوامهم','daily')}
+          ${stat('k-abs','❌',abs.length,'غائب / لم يبصم','daily')}
+          ${stat('k-late','⏰',late.length,'متأخرين اليوم','daily')}
+          ${stat('k-off','🏖️',off.length,'إجازة اليوم','schedule')}
+          ${stat('k-all','👥',state.employees.length,'عدد الموظفين','employees')}
+        </div>
+        <div class="quick no-print">
+          <button class="btn-primary" data-go="employees" data-add="1">➕ إضافة موظف</button>
+          <button class="btn-ghost" id="h-manual">✍️ إضافة / تصحيح تبصيمة</button>
+          <button class="btn-ghost" data-go="notify">📣 إرسال تنبيه</button>
+          <button class="btn-ghost" id="h-pdf">📲 كشف اليوم PDF</button>
+        </div>
+        ${openPrev.length ? `<div class="card warn"><b>⚠️ تبصيمات بدون خروج (آخر 7 أيام)</b>${openPrev.map(r=>`<div class="item-row"><span>${escHtml(r.employee)} — ${dayNameOf(r.date)} ${isoToDisplay(r.date)} دخل ${r.timeIn}</span><button class="btn-ghost sm" data-edit="${r.id}|timeOut">تحديد الخروج</button></div>`).join('')}</div>` : ''}
+        <div class="card">
+          <div class="card-h"><b>👥 حالة الموظفين اليوم</b><button class="btn-ghost sm" data-go="daily">الكشف اليومي ‹</button></div>
+          <div class="emp-grid">${rows.map(chip).join('') || '<div style="color:var(--muted)">لا يوجد موظفون — أضف أول موظف.</div>'}</div>
+        </div>
+      `;
+      document.getElementById('h-manual').onclick = addManualRecord;
+      document.getElementById('h-pdf').onclick = ()=>{ state.adminTab='daily'; state.currentDay=todayISO(); render(); setTimeout(()=>exportArea('daily-capture-area', 'كشف-يومي-تنوركو-' + todayISO()), 300); };
+      content.querySelectorAll('[data-hpunch]').forEach(b=>{ b.onclick = ()=>{ state.adminTab='daily'; state.currentDay=todayISO(); startAdminPunch(b.dataset.hpunch); }; });
+      content.querySelectorAll('[data-edit]').forEach(cell=>{ cell.onclick = ()=>{ const [recId, field] = cell.dataset.edit.split('|'); editRecordTime(recId, field); }; });
+    } else if(state.adminTab === 'daily'){
       const iso = state.currentDay;
       const rows = dailyRows(iso);
       let cPresent=0, cAbsent=0, cOff=0, sumH=0;
@@ -2327,157 +2513,124 @@ function App(){
       document.getElementById('export-schedule-btn').onclick = ()=> exportArea('schedule-capture-area', 'جدول-الدوام-والاجازات-تنوركو');
       document.getElementById('print-schedule-btn').onclick = ()=> window.print();
     } else if(state.adminTab === 'employees'){
+      const offOpts = sel => `<option value="">بدون إجازة</option>${DAY_NAMES_AR.map((d,i)=>`<option value="${i}" ${String(i)===String(sel)?'selected':''}>${d}</option>`).join('')}`;
+      const tg = state.employees.length;
       content.innerHTML = `
-        <div class="card">
-          <label style="display:block;margin-bottom:6px;color:var(--muted);font-size:13px;">إضافة موظف جديد</label>
-          <input type="text" id="new-emp-input" placeholder="اسم الموظف" value="${state.newEmployeeName.replace(/"/g,'&quot;')}">
-          <input type="text" id="new-emp-pin-input" placeholder="رقم سري (اختياري — غير مطلوب للتبصيم)" value="${state.newEmployeePin.replace(/"/g,'&quot;')}">
-          <div style="display:flex;gap:8px;">
-            <label style="flex:1;font-size:12px;color:var(--muted);">وقت الدخول<input type="time" id="new-emp-start" value="12:00" class="time-in"></label>
-            <label style="flex:1;font-size:12px;color:var(--muted);">وقت الخروج<input type="time" id="new-emp-end" value="21:00" class="time-in"></label>
-          </div>
-          <label style="display:block;font-size:12px;color:var(--muted);">يوم الإجازة الأسبوعية
-            <select class="sel" id="new-emp-off" style="margin-top:4px;">
-              <option value="">بدون إجازة</option>
-              ${DAY_NAMES_AR.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}
-            </select>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:13px;margin-bottom:12px;">
-            <input type="checkbox" id="new-emp-remote" style="width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;">
-            <span>🌐 تبصيم عن بعد (تلقائي)<br><span style="font-weight:400;font-size:12px;color:var(--muted);">يُسجَّل دخوله وخروجه تلقائيًا حسب دوامه، ولا يحتاج أن يبصم. يظهر في الكشوفات «تبصيم عن بعد».</span></span>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:13px;margin-bottom:12px;">
-            <input type="checkbox" id="new-emp-anywhere" style="width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;">
-            <span>📍 يبصم من أي مكان (بدون موقع)<br><span style="font-weight:400;font-size:12px;color:var(--muted);">للإدارة أو من يعمل خارج المطعم. لا يتحقق الموقع من مكانه، ويظهر في الكشف «بدون تحديد موقع».</span></span>
-          </label>
-          <button class="big btn-primary" id="add-emp-btn">إضافة</button>
-        </div>
-        <div class="card">
-          <label style="display:block;margin-bottom:6px;color:var(--muted);font-size:13px;">ساعات الراحة التي تُخصم يوميًا من كل موظف</label>
-          <div style="display:flex;gap:8px;">
-            <input type="number" id="rest-hours-input" min="0" max="8" step="0.5" value="${state.restHours}" style="margin-bottom:0;">
-            <button class="btn-primary" id="save-rest-btn" style="padding:0 18px;white-space:nowrap;">حفظ</button>
+        <div class="card-h no-print" style="margin-bottom:12px;">
+          <span style="color:var(--muted);font-weight:700;">${tg} موظف</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-ghost sm" id="all-links-btn">${state.showAllLinks ? 'إخفاء الروابط' : '🔗 روابط الجميع'}</button>
+            <button class="btn-primary sm" id="toggle-add-btn">${state.showAddEmp ? '✖ إغلاق' : '➕ إضافة موظف'}</button>
           </div>
         </div>
-        <div class="card">
-          <b style="font-size:14px;">🔗 روابط جميع الموظفين</b>
-          <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:6px 0 10px;">كل موظف له رابط خاص بدون كلمة مرور. انسخ القائمة كلها وأرسل لكل موظف رابطه.</p>
-          <button class="big btn-ghost" id="all-links-btn" style="margin-bottom:0;">${state.showAllLinks ? 'إخفاء القائمة' : '📋 عرض روابط الجميع'}</button>
-          ${state.showAllLinks ? `
-            <textarea id="all-links-field" readonly rows="7" style="width:100%;margin-top:10px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;direction:ltr;text-align:left;font-size:12px;font-family:inherit;">${allLinksText()}</textarea>
-            <button class="big btn-primary" id="copy-all-links-btn" style="margin-top:8px;">📋 نسخ القائمة</button>` : ''}
-        </div>
-        <div class="card">
-          <b style="font-size:14px;">الموظفون الحاليون</b>
-          <div id="emp-list" style="margin-top:8px;"></div>
-        </div>
+        ${state.showAllLinks ? `<div class="card">
+            <b>🔗 روابط جميع الموظفين</b>
+            <p class="hint">كل موظف له رابط خاص بدون كلمة مرور. انسخ القائمة وأرسل لكل موظف رابطه.</p>
+            <textarea id="all-links-field" readonly rows="7" class="ta">${allLinksText()}</textarea>
+            <button class="big btn-primary" id="copy-all-links-btn" style="margin-top:8px;">📋 نسخ القائمة</button></div>` : ''}
+        ${state.showAddEmp ? `<div class="card form-card">
+          <b>➕ موظف جديد</b>
+          <div class="fgrid">
+            <label>اسم الموظف<input type="text" id="new-emp-input" placeholder="مثال: أحمد" value="${escHtml(state.newEmployeeName)}"></label>
+            <label>رقم سري (اختياري)<input type="text" id="new-emp-pin-input" inputmode="numeric" placeholder="يبصم من رابطه بدون رقم" value="${escHtml(state.newEmployeePin)}"></label>
+            <label>وقت الدخول<input type="time" id="new-emp-start" value="12:00"></label>
+            <label>وقت الخروج<input type="time" id="new-emp-end" value="21:00"></label>
+            <label>البريك (ساعات)<input type="number" id="new-emp-break" min="0" max="8" step="0.5" placeholder="بدون"></label>
+            <label>يوم الإجازة<select class="sel" id="new-emp-off">${offOpts('')}</select></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="new-emp-anywhere"><span>📍 يبصم من أي مكان (بدون التحقق من الموقع)</span></label>
+          <label class="chk"><input type="checkbox" id="new-emp-remote"><span>🌐 تبصيم عن بعد تلقائي (يُسجَّل حسب دوامه بدون ما يبصم)</span></label>
+          <button class="big btn-primary" id="add-emp-btn">✅ إضافة الموظف</button>
+        </div>` : ''}
+        <div class="emp-cards" id="emp-list">${tg ? '' : '<div class="card" style="color:var(--muted)">لا يوجد موظفون بعد.</div>'}</div>
       `;
-      document.getElementById('new-emp-input').oninput = (e)=>{ state.newEmployeeName = e.target.value; };
-      document.getElementById('new-emp-pin-input').oninput = (e)=>{ state.newEmployeePin = e.target.value; };
-      document.getElementById('add-emp-btn').onclick = addEmployee;
-      document.getElementById('save-rest-btn').onclick = saveRestHours;
+      document.getElementById('toggle-add-btn').onclick = ()=>{ state.showAddEmp = !state.showAddEmp; render(); };
       document.getElementById('all-links-btn').onclick = toggleAllLinks;
       const _ca = document.getElementById('copy-all-links-btn'); if(_ca) _ca.onclick = ()=> copyText(allLinksText(), 'all-links-field');
-      const list = document.getElementById('emp-list');
-      if(state.employees.length === 0){
-        list.innerHTML = `<div style="color:var(--muted);font-size:13px;">لا يوجد موظفون بعد</div>`;
-      } else {
-        state.employees.forEach(emp=>{
-          const row = document.createElement('div');
-          row.className = 'item-row';
-          row.innerHTML = `<span>${emp.name} <span style="color:var(--muted);font-size:12px;">(رقم: ${emp.pin||'-'})</span><br><span style="color:var(--accent-dark);font-size:12px;">⏰ ${shiftLabel(emp)} • 🏖️ إجازة: ${offLabel(emp)}${emp.remote ? ' • <b style="color:#6b2fb0;">🌐 عن بعد</b>' : ''}${emp.anywhere ? ' • <b style="color:#14705f;">📍 بدون موقع</b>' : ''}</span><br><span style="color:var(--muted);font-size:11px;">⏳ سماح: تأخير ${graceFor(emp.name).late}د • خروج مبكر ${graceFor(emp.name).early}د</span></span>`;
-          const delBtn = document.createElement('button');
-          delBtn.className = 'btn-ghost';
-          delBtn.style.color = 'var(--danger)';
-          delBtn.style.padding = '6px 12px';
-          delBtn.style.fontSize = '12px';
-          delBtn.textContent = 'حذف';
-          delBtn.onclick = ()=> removeEmployee(emp.name);
-          const pinBtn = document.createElement('button');
-          pinBtn.className = 'btn-ghost';
-          pinBtn.style.padding = '6px 12px';
-          pinBtn.style.fontSize = '12px';
-          pinBtn.style.marginInlineEnd = '6px';
-          pinBtn.textContent = '🔑 تغيير الرقم';
-          pinBtn.onclick = ()=> changeEmployeePin(emp.name);
-          const btns = document.createElement('div');
-          btns.style.display = 'flex';
-          const shBtn = document.createElement('button');
-          shBtn.className = 'btn-ghost';
-          shBtn.style.padding = '6px 12px';
-          shBtn.style.fontSize = '12px';
-          shBtn.style.marginInlineEnd = '6px';
-          shBtn.textContent = '⏰ الدوام والإجازة';
-          shBtn.onclick = ()=> changeEmployeeShift(emp.name);
-          btns.style.flexWrap = 'wrap'; btns.style.gap = '6px'; btns.style.justifyContent = 'flex-end';
-          const lkBtn = document.createElement('button');
-          lkBtn.className = 'btn-ghost';
-          lkBtn.style.padding = '6px 12px';
-          lkBtn.style.fontSize = '12px';
-          lkBtn.textContent = '🔗 رابطه';
-          lkBtn.onclick = ()=> showEmployeeLink(emp.name);
-          btns.appendChild(lkBtn);
-          btns.appendChild(shBtn);
-          btns.appendChild(pinBtn);
-          btns.appendChild(delBtn);
-          row.appendChild(btns);
-          list.appendChild(row);
-          if(state.linkFor === emp.name && emp.token){
-            const lk = document.createElement('div');
-            lk.className = 'card';
-            lk.style.background = 'var(--surface-2)';
-            lk.innerHTML = `
-              <b style="font-size:13px;">🔗 الرابط الخاص بـ ${emp.name}</b>
-              <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:6px 0 8px;">عند فتحه لا يظهر له إلا اسمه فقط: يبصم دخول وخروج بدون كلمة مرور، ويرى ساعاته وتأخيره وتنبيهاته، ويضيف المنبه لجواله.</p>
-              <input type="text" id="link-field" readonly value="${personalLink(emp)}" style="direction:ltr;text-align:left;font-size:12px;">
-              <div class="actions-bar">
-                <button class="btn-primary" id="copy-link-btn">📋 نسخ الرابط</button>
-                <button class="btn-good" id="wa-link-btn">💬 إرسال واتساب</button>
-                <button class="btn-ghost" id="regen-link-btn">🔄 رابط جديد</button>
-              </div>`;
-            list.appendChild(lk);
-            lk.querySelector('#copy-link-btn').onclick = ()=> copyText(personalLink(emp), 'link-field');
-            lk.querySelector('#wa-link-btn').onclick = ()=> shareLinkWhatsApp(emp);
-            lk.querySelector('#regen-link-btn').onclick = ()=> regenLink(emp.name);
-          }
-          if(state.editingShift === emp.name){
-            const ed = document.createElement('div');
-            ed.className = 'card';
-            ed.style.background = 'var(--surface-2)';
-            ed.innerHTML = `
-              <b style="font-size:13px;">تعديل دوام ${emp.name}</b>
-              <div style="display:flex;gap:8px;margin-top:8px;">
-                <label style="flex:1;font-size:12px;color:var(--muted);">وقت الدخول<input type="time" id="edit-shift-start" value="${emp.shiftStart}"></label>
-                <label style="flex:1;font-size:12px;color:var(--muted);">وقت الخروج<input type="time" id="edit-shift-end" value="${emp.shiftEnd}"></label>
-              </div>
-              <div style="display:flex;gap:8px;">
-                <label style="flex:1;font-size:12px;color:var(--muted);">سماح التأخير (دقيقة)<input type="number" min="0" id="edit-grace-late" value="${graceFor(emp.name).late}"></label>
-                <label style="flex:1;font-size:12px;color:var(--muted);">سماح الخروج المبكر (دقيقة)<input type="number" min="0" id="edit-grace-early" value="${graceFor(emp.name).early}"></label>
-              </div>
-              <label style="display:block;font-size:12px;color:var(--muted);">يوم الإجازة الأسبوعية
-                <select class="sel" id="edit-shift-off" style="margin-top:4px;">
-                  <option value="">بدون إجازة</option>
-                  ${DAY_NAMES_AR.map((d,i)=>`<option value="${i}" ${String(i)===emp.dayOff?'selected':''}>${d}</option>`).join('')}
-                </select>
-              </label>
-              <label style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;margin-bottom:12px;">
-                <input type="checkbox" id="edit-shift-remote" ${emp.remote?'checked':''} style="width:22px;height:22px;accent-color:var(--accent);">
-                🌐 تبصيم عن بعد (تلقائي)
-              </label>
-              <label style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;margin-bottom:12px;">
-                <input type="checkbox" id="edit-shift-anywhere" ${emp.anywhere?'checked':''} style="width:22px;height:22px;accent-color:var(--accent);">
-                📍 يبصم من أي مكان (بدون موقع)
-              </label>
-              <div class="actions-bar">
-                <button class="btn-primary" id="save-shift-btn">حفظ</button>
-                <button class="btn-ghost" id="cancel-shift-btn">إلغاء</button>
-              </div>`;
-            list.appendChild(ed);
-            ed.querySelector('#save-shift-btn').onclick = ()=> saveEmployeeShift(emp.name);
-            ed.querySelector('#cancel-shift-btn').onclick = ()=>{ state.editingShift = null; render(); };
-          }
-        });
+      if(state.showAddEmp){
+        document.getElementById('new-emp-input').oninput = (e)=>{ state.newEmployeeName = e.target.value; };
+        document.getElementById('new-emp-pin-input').oninput = (e)=>{ state.newEmployeePin = e.target.value; };
+        document.getElementById('add-emp-btn').onclick = addEmployee;
       }
+      const list = document.getElementById('emp-list');
+      const today = todayISO();
+      state.employees.forEach(emp=>{
+        const r = state.records.find(x=>x.employee===emp.name && x.date===today);
+        const st = r ? (r.timeOut ? `<span class="tag tag-off">خرج ${r.timeOut}</span>` : `<span class="tag tag-in">داخل منذ ${r.timeIn}</span>`) : (isOffDay(emp, today) ? '<span class="tag tag-off">إجازة اليوم</span>' : '<span class="tag">لم يبصم اليوم</span>');
+        const g = graceFor(emp.name);
+        const card = document.createElement('div');
+        card.className = 'emp-card' + (state.editingShift === emp.name ? ' editing' : '');
+        card.innerHTML = `
+          <div class="ec-top"><div class="av">${escHtml(emp.name.trim().charAt(0))}</div>
+            <div class="ec-nm"><b>${escHtml(emp.name)}</b>${st}</div></div>
+          <div class="ec-info">
+            <div><span>⏰ الدوام</span><b>${emp.shiftStart && emp.shiftEnd ? `${emp.shiftStart} ← ${emp.shiftEnd}` : 'غير محدد'}</b></div>
+            <div><span>🕐 الساعات</span><b>${shiftHours(emp)!==null ? +shiftHours(emp).toFixed(1) : '-'}${restFor(emp.name) ? ` (بريك ${restFor(emp.name)})` : ''}</b></div>
+            <div><span>🏖️ الإجازة</span><b>${offLabel(emp)}</b></div>
+            <div><span>⏳ السماح</span><b>تأخير ${g.late}د • مبكر ${g.early}د</b></div>
+            <div><span>🔑 الرقم السري</span><b>${emp.pin ? escHtml(emp.pin) : 'بدون'}</b></div>
+            <div><span>📍 التبصيم</span><b>${emp.remote ? '🌐 عن بعد' : (emp.anywhere ? 'من أي مكان' : 'داخل المطعم')}</b></div>
+          </div>
+          <div class="ec-btns no-print">
+            <button class="btn-primary sm" data-a="edit">✏️ تعديل</button>
+            <button class="btn-ghost sm" data-a="link">🔗 رابطه</button>
+            <button class="btn-ghost sm" data-a="rep">📊 تقريره</button>
+            <button class="btn-ghost sm" data-a="msg">📣 تنبيه</button>
+            <button class="btn-ghost sm danger" data-a="del">🗑️ حذف</button>
+          </div>`;
+        card.querySelector('[data-a="edit"]').onclick = ()=>{ state.editingShift = state.editingShift === emp.name ? null : emp.name; state.linkFor = null; render(); setTimeout(()=>{ const c=document.getElementById('edit-panel'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); }, 60); };
+        card.querySelector('[data-a="link"]').onclick = ()=>{ state.editingShift = null; if(state.linkFor === emp.name){ state.linkFor = null; render(); } else showEmployeeLink(emp.name); };
+        card.querySelector('[data-a="rep"]').onclick = ()=>{ state.personName = emp.name; state.personPeriod = 'month'; state.personDate = todayISO(); state.adminTab = 'person'; render(); window.scrollTo(0,0); };
+        card.querySelector('[data-a="msg"]').onclick = ()=>{ state.notifTargetEmployee = emp.name; state.adminTab = 'notify'; render(); window.scrollTo(0,0); };
+        card.querySelector('[data-a="del"]').onclick = ()=> removeEmployee(emp.name);
+        if(state.linkFor === emp.name && emp.token){
+          const lk = document.createElement('div');
+          lk.className = 'ec-panel';
+          lk.innerHTML = `
+            <b>🔗 الرابط الخاص بـ ${escHtml(emp.name)}</b>
+            <p class="hint">عند فتحه لا يظهر له إلا اسمه فقط: يبصم دخول وخروج بدون كلمة مرور، ويرى ساعاته وتأخيره وتنبيهاته.</p>
+            <input type="text" id="link-field" readonly value="${personalLink(emp)}" style="direction:ltr;text-align:left;font-size:12px;">
+            <div class="actions-bar">
+              <button class="btn-primary" id="copy-link-btn">📋 نسخ</button>
+              <button class="btn-good" id="wa-link-btn">💬 واتساب</button>
+              <button class="btn-ghost" id="regen-link-btn">🔄 رابط جديد</button>
+            </div>`;
+          card.appendChild(lk);
+          lk.querySelector('#copy-link-btn').onclick = ()=> copyText(personalLink(emp), 'link-field');
+          lk.querySelector('#wa-link-btn').onclick = ()=> shareLinkWhatsApp(emp);
+          lk.querySelector('#regen-link-btn').onclick = ()=> regenLink(emp.name);
+        }
+        if(state.editingShift === emp.name){
+          const ed = document.createElement('div');
+          ed.className = 'ec-panel'; ed.id = 'edit-panel';
+          ed.innerHTML = `
+            <b>✏️ تعديل بيانات ${escHtml(emp.name)}</b>
+            <div class="fgrid">
+              <label>الاسم<input type="text" id="edit-name" value="${escHtml(emp.name)}"></label>
+              <label>الرقم السري<input type="text" id="edit-pin" inputmode="numeric" value="${escHtml(emp.pin||'')}" placeholder="بدون"></label>
+              <label>وقت الدخول<input type="time" id="edit-shift-start" value="${emp.shiftStart}"></label>
+              <label>وقت الخروج<input type="time" id="edit-shift-end" value="${emp.shiftEnd}"></label>
+              <label>البريك (ساعات)<input type="number" id="edit-break" min="0" max="8" step="0.5" value="${emp.breakHours||''}" placeholder="${state.restHours ? 'العام: '+state.restHours : 'بدون'}"></label>
+              <label>يوم الإجازة<select class="sel" id="edit-shift-off">${offOpts(emp.dayOff)}</select></label>
+              <label>سماح التأخير (دقيقة)<input type="number" min="0" id="edit-grace-late" value="${g.late}"></label>
+              <label>سماح الخروج المبكر (دقيقة)<input type="number" min="0" id="edit-grace-early" value="${g.early}"></label>
+            </div>
+            <div id="edit-dur" class="dur"></div>
+            <label class="chk"><input type="checkbox" id="edit-shift-anywhere" ${emp.anywhere?'checked':''}><span>📍 يبصم من أي مكان (بدون موقع)</span></label>
+            <label class="chk"><input type="checkbox" id="edit-shift-remote" ${emp.remote?'checked':''}><span>🌐 تبصيم عن بعد تلقائي</span></label>
+            <div class="actions-bar">
+              <button class="btn-primary" id="save-shift-btn">💾 حفظ التعديلات</button>
+              <button class="btn-ghost" id="cancel-shift-btn">إلغاء</button>
+            </div>`;
+          card.appendChild(ed);
+          const _s = ed.querySelector('#edit-shift-start'), _e = ed.querySelector('#edit-shift-end'), _b = ed.querySelector('#edit-break');
+          const _d = ()=>{ const h = shiftHours({ shiftStart:_s.value, shiftEnd:_e.value }); const b = parseFloat(_b.value)||0; ed.querySelector('#edit-dur').textContent = h === null ? '' : `مدة الدوام ${+h.toFixed(1)} ساعة${b ? ` — ساعات العمل بعد البريك ${+(h-b).toFixed(1)} ساعة` : ''}`; };
+          _s.oninput = _d; _e.oninput = _d; _b.oninput = _d; _d();
+          ed.querySelector('#save-shift-btn').onclick = ()=> saveEmployeeShift(emp.name);
+          ed.querySelector('#cancel-shift-btn').onclick = ()=>{ state.editingShift = null; render(); };
+        }
+        list.appendChild(card);
+      });
     } else if(state.adminTab === 'tools'){
       content.innerHTML = `
         ${state.toolsMsg ? `<div class="msg ${state.toolsMsg.type==='error'?'msg-error':'msg-success'}">${state.toolsMsg.text}</div>` : ''}
@@ -2579,6 +2732,14 @@ function App(){
       `;
       content.insertAdjacentHTML('beforeend', `
         <div class="card">
+          <b style="font-size:14px;">☕ ساعات الراحة العامة</b>
+          <p class="hint">تُخصم يوميًا من كل موظف ما عنده بريك خاص. البريك الخاص لكل موظف تعدّله من 👥 الموظفين ← ✏️ تعديل.</p>
+          <div style="display:flex;gap:8px;">
+            <input type="number" id="rest-hours-input" min="0" max="8" step="0.5" value="${state.restHours}" style="margin-bottom:0;">
+            <button class="btn-primary" id="save-rest-btn" style="padding:0 18px;white-space:nowrap;">حفظ</button>
+          </div>
+        </div>
+        <div class="card">
           <b style="font-size:14px;">تغيير كلمة مرور الإدارة</b>
           <div style="height:10px;"></div>
           <input type="password" id="old-pass-input" placeholder="كلمة المرور الحالية">
@@ -2588,6 +2749,7 @@ function App(){
         </div>
       `);
       document.getElementById('change-pass-btn').onclick = changeAdminPassword;
+      document.getElementById('save-rest-btn').onclick = saveRestHours;
       document.getElementById('set-loc-btn').onclick = setRestaurantLocationHere;
       document.getElementById('open-map-btn').onclick = ()=>{ state.mapOpen = true; render(); setTimeout(()=>{ const c=document.getElementById('map-card'); if(c) c.scrollIntoView({behavior:'smooth'}); }, 50); };
       if(state.mapOpen) initPickMap();
